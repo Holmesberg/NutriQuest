@@ -1,0 +1,65 @@
+@startuml NutriQuest_UseCaseDiagram
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+    BackgroundColor #E8F5E9
+    BorderColor #2E7D32
+    ArrowColor #2E7D32
+}
+skinparam actor {
+    BorderColor #2E7D32
+}
+
+actor "Guest" as guest
+actor "User" as user
+actor "Admin" as admin
+actor "AI Engine" as ai #LightBlue
+actor "Nutrition API" as api #LightYellow
+
+rectangle "NutriQuest System" {
+    usecase "UC-01: Register Account" as UC01
+    usecase "UC-02: Login" as UC02
+    usecase "UC-03: Set Dietary\nPreferences" as UC03
+    usecase "UC-04: View Meal Plan" as UC04
+    usecase "UC-05: Log Food" as UC05
+    usecase "UC-06: View Nutrition\nSummary" as UC06
+    usecase "UC-07: Complete Quest" as UC07
+    usecase "UC-08: Take Quiz" as UC08
+    usecase "UC-09: View Leaderboard" as UC09
+    usecase "UC-10: View Achievements" as UC10
+    usecase "UC-11: Manage Quiz\nContent" as UC11
+    usecase "UC-12: Generate\nAI Insights" as UC12
+    usecase "Search Food\nDatabase" as search
+    usecase "Generate\nMeal Plan" as genMeal
+    usecase "Award XP" as awardXP
+    usecase "Update Level" as updateLvl
+}
+
+guest --> UC01
+guest --> UC02
+
+user --> UC02
+user --> UC03
+user --> UC04
+user --> UC05
+user --> UC06
+user --> UC07
+user --> UC08
+user --> UC09
+user --> UC10
+
+admin --> UC11
+
+UC04 ..> genMeal : <<include>>
+UC05 ..> search : <<include>>
+UC07 ..> awardXP : <<include>>
+awardXP ..> updateLvl : <<include>>
+
+ai --> genMeal
+ai --> UC12
+api --> search
+
+UC01 .> UC02 : <<extend>>
+
+@enduml

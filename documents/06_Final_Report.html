@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Final Report — NutriQuest</title>
+    <style>
+        @page { size: A4; margin: 2.5cm 2cm; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 11.5pt; line-height: 1.6; color: #222; max-width: 210mm; margin: 0 auto; padding: 40px 50px; }
+        h1 { font-size: 26pt; color: #1B5E20; text-align: center; }
+        h2 { font-size: 16pt; color: #2E7D32; margin-top: 30px; margin-bottom: 14px; padding-bottom: 6px; border-bottom: 2px solid #4CAF50; }
+        h3 { font-size: 13pt; color: #333; margin-top: 20px; margin-bottom: 10px; }
+        p { margin-bottom: 10px; text-align: justify; }
+        .cover { text-align: center; padding: 50px 0 30px; page-break-after: always; }
+        .cover h1 { font-size: 30pt; margin-bottom: 10px; }
+        .cover .sub { font-size: 13pt; color: #555; }
+        .team-table { margin: 30px auto 0; border-collapse: collapse; }
+        .team-table th, .team-table td { padding: 10px 24px; text-align: left; border: 1px solid #ddd; }
+        .team-table th { background: #2E7D32; color: white; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 10.5pt; }
+        th, td { padding: 8px 12px; text-align: left; border: 1px solid #ddd; vertical-align: top; }
+        th { background: #E8F5E9; color: #1B5E20; font-weight: 700; }
+        tr:nth-child(even) { background: #FAFAFA; }
+        ul, ol { margin: 8px 0 14px 24px; }
+        li { margin-bottom: 5px; }
+        strong { color: #1B5E20; }
+        .section-break { page-break-before: always; }
+        .toc { background: #F9FBF9; border: 1px solid #C8E6C9; border-radius: 8px; padding: 24px 30px; margin: 20px 0; page-break-after: always; }
+        .toc h2 { border: none; margin-top: 0; }
+        .toc ol { font-size: 12pt; line-height: 2; }
+        .formula-box { background: #F5F5F5; border: 2px solid #C8E6C9; border-radius: 8px; padding: 14px 20px; margin: 12px 0; text-align: center; font-family: 'Cambria Math', serif; font-size: 13pt; }
+        @media print { body { padding: 0; } }
+    </style>
+</head>
+<body>
+
+<div class="cover">
+    <p class="sub">CSE242 — Advanced Software Engineering</p>
+    <p class="sub">Term Project — Spring 2026</p>
+    <br><br>
+    <h1>Final Report</h1>
+    <br>
+    <h1 style="font-size:24pt; color:#43A047;">NutriQuest</h1>
+    <p style="font-size:14pt; color:#666; margin-top:8px;">AI-Powered Gamified Nutrition &amp; Healthy Eating Platform</p>
+    <br>
+    <p style="font-size:12pt; color:#2E7D32; font-weight:600; background:#E8F5E9; padding:10px 20px; border-radius:6px; display:inline-block;">Focus Area: Gamification of Nutrition &amp; Healthy Eating</p>
+    <br><br>
+    <table class="team-table">
+        <tr><th>#</th><th>Name</th><th>ID</th></tr>
+        <tr><td>1</td><td>Ali Nasser Sabry</td><td>24P0248</td></tr>
+        <tr><td>2</td><td>Mohamed Shaaban</td><td>25P0400</td></tr>
+    </table>
+    <br><br>
+    <p style="font-size:12pt; color:#777;">Date: April 6, 2026</p>
+</div>
+
+<div class="toc">
+    <h2>Table of Contents</h2>
+    <ol>
+        <li>Executive Summary</li>
+        <li>Project Overview</li>
+        <li>Problem Statement &amp; Motivation</li>
+        <li>Proposed Solution</li>
+        <li>Requirements Engineering</li>
+        <li>User Stories</li>
+        <li>System Design (UML Models)</li>
+        <li>Prototype GUI</li>
+        <li>Cost Estimation (Basic COCOMO)</li>
+        <li>Feasibility Analysis</li>
+        <li>Individual Contributions</li>
+        <li>Conclusion &amp; Future Work</li>
+        <li>References</li>
+    </ol>
+</div>
+
+<h2>1. Executive Summary</h2>
+<p>NutriQuest is an AI-driven, gamified nutrition and healthy eating platform designed to improve health outcomes by making dietary management engaging, personalized, and educational. The platform combines three key pillars: AI-powered personalization for meal planning and nutritional insights, gamification mechanics (quests, achievements, leaderboards, XP/leveling) for sustained engagement, and interactive nutrition education through quizzes and contextual tips.</p>
+<p>This report documents the complete software engineering process — from requirements elicitation and user story development through UML system design, prototype GUI development, and cost estimation using the Basic COCOMO model.</p>
+
+<h2>2. Project Overview</h2>
+<h3>2.1 Focus Area</h3>
+<p>Gamification of Nutrition &amp; Healthy Eating — providing AI-based meal planning and nutrition tracking with gamified rewards.</p>
+<h3>2.2 Objectives</h3>
+<ol>
+    <li>Design an AI-driven solution that personalizes nutrition recommendations based on individual user profiles.</li>
+    <li>Apply gamification principles to sustain long-term user engagement with healthy eating habits.</li>
+    <li>Provide interactive nutrition education through quizzes and contextual insights.</li>
+    <li>Apply rigorous software engineering practices to define requirements, model the system, and estimate development effort.</li>
+</ol>
+<h3>2.3 Target Audience</h3>
+<ul>
+    <li>Health-conscious adults (18–45)</li>
+    <li>Patients with diet-related chronic conditions (diabetes, obesity, hypertension)</li>
+    <li>Fitness enthusiasts tracking macronutrients</li>
+    <li>Students and young adults with limited nutrition knowledge</li>
+</ul>
+
+<h2>3. Problem Statement &amp; Motivation</h2>
+<p>Unhealthy diets are a leading risk factor for global disease burden (WHO, 2023). Over 70% of health app users abandon traditional calorie trackers within 30 days due to tedious interfaces. Generic dietary guidelines fail to account for individual needs. Sustained behavioral change requires external reinforcement mechanisms.</p>
+<p>NutriQuest creates a self-reinforcing engagement loop: AI tailors content &rarr; User finds it relevant &rarr; User engages more &rarr; AI learns from behavior &rarr; AI improves recommendations. Combined with gamification, this addresses the core challenge of sustaining dietary behavior change.</p>
+
+<h2 class="section-break">4. Proposed Solution</h2>
+<table>
+    <tr><th>Pillar</th><th>Description</th><th>Key Components</th></tr>
+    <tr><td><strong>AI Personalization</strong></td><td>Adaptive meal plans, nutritional gap analysis, progressive learning</td><td>ML recommendation engine, USDA food database, smart insights</td></tr>
+    <tr><td><strong>Gamification</strong></td><td>Quests, XP, levels, streaks, achievements, leaderboards</td><td>Quest system, leveling tiers, badge collection, social ranking</td></tr>
+    <tr><td><strong>Education</strong></td><td>Interactive quizzes, contextual micro-learning</td><td>AI-curated quizzes, educational tips, knowledge tracking</td></tr>
+</table>
+
+<h3>Key Features</h3>
+<table>
+    <tr><th>Feature</th><th>Description</th></tr>
+    <tr><td>Smart Meal Planner</td><td>AI-generated daily meal plans with macro breakdown</td></tr>
+    <tr><td>Nutrition Tracker</td><td>Search, log, and summarize daily food intake</td></tr>
+    <tr><td>Quest System</td><td>Gamified daily/weekly/special challenges with XP</td></tr>
+    <tr><td>Achievements</td><td>Badge collection for milestones</td></tr>
+    <tr><td>Leaderboard</td><td>Social ranking among peers</td></tr>
+    <tr><td>Nutrition Quizzes</td><td>Interactive knowledge tests with scoring</td></tr>
+    <tr><td>AI Insights</td><td>Real-time nutritional gap detection and suggestions</td></tr>
+    <tr><td>Progress Dashboard</td><td>Visual analytics with charts and weekly reports</td></tr>
+</table>
+
+<h3>Technical Architecture</h3>
+<table>
+    <tr><th>Layer</th><th>Technology</th></tr>
+    <tr><td>Frontend (Mobile)</td><td>React Native (iOS + Android)</td></tr>
+    <tr><td>Frontend (Web)</td><td>React.js</td></tr>
+    <tr><td>Backend API</td><td>Node.js + Express.js (REST)</td></tr>
+    <tr><td>AI/ML Engine</td><td>Python (TensorFlow, scikit-learn)</td></tr>
+    <tr><td>Database</td><td>PostgreSQL + Redis</td></tr>
+    <tr><td>Cloud</td><td>AWS (EC2, S3, Lambda)</td></tr>
+    <tr><td>Authentication</td><td>OAuth 2.0 + JWT</td></tr>
+    <tr><td>External Data</td><td>USDA FoodData Central API</td></tr>
+</table>
+
+<h2 class="section-break">5. Requirements Engineering</h2>
+<h3>5.1 Functional Requirements (30 total)</h3>
+<table>
+    <tr><th>Category</th><th>Count</th><th>Priority Distribution</th></tr>
+    <tr><td>User Management</td><td>5</td><td>3 Must, 1 Should, 1 Could</td></tr>
+    <tr><td>AI Meal Planning</td><td>5</td><td>2 Must, 3 Should</td></tr>
+    <tr><td>Nutrition Tracking</td><td>6</td><td>4 Must, 2 Should</td></tr>
+    <tr><td>Gamification</td><td>6</td><td>5 Must, 1 Should</td></tr>
+    <tr><td>Education &amp; Quizzes</td><td>3</td><td>1 Must, 2 Should</td></tr>
+    <tr><td>Social &amp; Engagement</td><td>3</td><td>1 Should, 2 Could</td></tr>
+    <tr><td>Analytics &amp; Reporting</td><td>2</td><td>1 Must, 1 Should</td></tr>
+</table>
+
+<h3>5.2 Non-Functional Requirements (22 total)</h3>
+<table>
+    <tr><th>Category</th><th>Key Requirements</th></tr>
+    <tr><td>Performance</td><td>&lt;2s response time, &lt;5s AI plan generation, 10K concurrent users</td></tr>
+    <tr><td>Reliability</td><td>99.9% uptime, daily backups, fault tolerance</td></tr>
+    <tr><td>Security</td><td>AES-256 encryption, bcrypt hashing, GDPR compliance</td></tr>
+    <tr><td>Usability</td><td>WCAG 2.1 AA, responsive design, &lt;3min onboarding</td></tr>
+    <tr><td>Scalability</td><td>Docker/K8s, microservices, API versioning</td></tr>
+    <tr><td>Compatibility</td><td>iOS 14+, Android 10+, modern browsers, offline mode</td></tr>
+</table>
+
+<h2>6. User Stories</h2>
+<p>We developed <strong>15 user stories</strong> covering 3 roles (User, Guest, Admin) with a total of <strong>73 story points</strong>. Each story includes detailed acceptance criteria using the Given-When-Then format.</p>
+<table>
+    <tr><th>Epic</th><th>Stories</th><th>Priority</th></tr>
+    <tr><td>Onboarding &amp; Authentication</td><td>US-01, US-02, US-03</td><td>Must Have</td></tr>
+    <tr><td>AI Meal Planning</td><td>US-04, US-11</td><td>Must Have</td></tr>
+    <tr><td>Nutrition Tracking</td><td>US-05, US-06, US-14</td><td>Must Have</td></tr>
+    <tr><td>Gamification</td><td>US-07, US-08, US-09, US-12</td><td>Must/Should</td></tr>
+    <tr><td>Education</td><td>US-10, US-15</td><td>Must/Should</td></tr>
+    <tr><td>Analytics</td><td>US-13</td><td>Should Have</td></tr>
+</table>
+
+<h2 class="section-break">7. System Design (UML Models)</h2>
+<h3>7.1 Use Case Diagram</h3>
+<p>The Use Case Diagram identifies <strong>5 actors</strong> (Guest, User, Admin, AI Engine, External Nutrition API) and <strong>12 use cases</strong> with include and extend relationships.</p>
+<table>
+    <tr><th>Key Relationships</th><th>Type</th></tr>
+    <tr><td>View Meal Plan &rarr; Generate Meal Plan (AI Engine)</td><td>&laquo;include&raquo;</td></tr>
+    <tr><td>Log Food &rarr; Search Food Database (External API)</td><td>&laquo;include&raquo;</td></tr>
+    <tr><td>Complete Quest &rarr; Award XP &rarr; Update Level</td><td>&laquo;include&raquo;</td></tr>
+    <tr><td>Register Account &rarr; Login</td><td>&laquo;extend&raquo;</td></tr>
+</table>
+
+<h3>7.2 Class Diagram</h3>
+<p>The Class Diagram models <strong>18 classes</strong> and <strong>4 enumerations</strong>:</p>
+<table>
+    <tr><th>Category</th><th>Classes</th></tr>
+    <tr><td>Core</td><td>User, UserProfile, MealPlan, Meal, FoodItem, NutritionLog, LogEntry</td></tr>
+    <tr><td>Gamification</td><td>Quest, UserQuest, Achievement, UserAchievement, XPTransaction, Streak, LeaderboardEntry</td></tr>
+    <tr><td>Education</td><td>Quiz, QuizQuestion, QuizAttempt</td></tr>
+    <tr><td>AI</td><td>AIInsight</td></tr>
+    <tr><td>Enums</td><td>GoalType, MealType, QuestType, Difficulty</td></tr>
+</table>
+
+<h2>8. Prototype GUI</h2>
+<p>The prototype is a responsive web application (HTML5/CSS3/JavaScript) simulating a mobile app experience with <strong>10 interactive screens</strong>:</p>
+<table>
+    <tr><th>Screen</th><th>Features Demonstrated</th></tr>
+    <tr><td>Login</td><td>Email/password authentication, brand identity</td></tr>
+    <tr><td>Registration</td><td>Multi-field form, dietary preference tags, goal selection</td></tr>
+    <tr><td>Dashboard</td><td>Level/XP bar, summary cards, active quests, AI insights, macro chart</td></tr>
+    <tr><td>AI Meal Planner</td><td>4-meal daily plan, macro tags, check-off, regenerate</td></tr>
+    <tr><td>Nutrition Tracker</td><td>Food search, quick-add, database, daily log</td></tr>
+    <tr><td>Quests &amp; Challenges</td><td>Tabbed interface, difficulty badges, progress bars</td></tr>
+    <tr><td>Nutrition Quiz</td><td>5-question quiz, feedback, scoring, XP</td></tr>
+    <tr><td>Leaderboard</td><td>Podium, ranked list, user highlighting</td></tr>
+    <tr><td>Achievements</td><td>Badge grid (earned vs. locked)</td></tr>
+    <tr><td>Profile</td><td>Stats, health profile, weekly chart, settings</td></tr>
+</table>
+<p><strong>How to run:</strong> Open <code>prototype/index.html</code> in any modern web browser.</p>
+
+<h2 class="section-break">9. Cost Estimation (Basic COCOMO)</h2>
+<h3>9.1 Parameters</h3>
+<p>Project Type: <strong>Organic</strong> | Size: <strong>13 KLOC</strong> | Coefficients: a=2.4, b=1.05, c=2.5, d=0.38</p>
+
+<h3>9.2 Results</h3>
+<div class="formula-box">
+    Effort: E = 2.4 &times; (13)<sup>1.05</sup> = <strong>34.94 person-months</strong><br><br>
+    Development Time: T = 2.5 &times; (34.94)<sup>0.38</sup> = <strong>9.70 months</strong><br><br>
+    Average Staff: S = 34.94 / 9.70 &asymp; <strong>4 persons</strong>
+</div>
+
+<h3>9.3 Cost Breakdown</h3>
+<table>
+    <tr><th>Category</th><th>Amount</th></tr>
+    <tr><td>Labor (34.94 PM &times; $3,500/month)</td><td>$122,290</td></tr>
+    <tr><td>Non-Labor (cloud, APIs, tools)</td><td>$9,215</td></tr>
+    <tr><td>Contingency (15%)</td><td>$19,726</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>$151,231</strong></td></tr>
+</table>
+
+<h3>9.4 Sensitivity Analysis</h3>
+<table>
+    <tr><th>Scenario</th><th>KLOC</th><th>Effort</th><th>Time</th><th>Total Cost</th></tr>
+    <tr><td>Optimistic (-20%)</td><td>10.4</td><td>27.27 PM</td><td>8.88 mo</td><td>$120,259</td></tr>
+    <tr><td><strong>Baseline</strong></td><td><strong>13.0</strong></td><td><strong>34.94 PM</strong></td><td><strong>9.70 mo</strong></td><td><strong>$151,231</strong></td></tr>
+    <tr><td>Pessimistic (+20%)</td><td>15.6</td><td>43.06 PM</td><td>10.49 mo</td><td>$183,914</td></tr>
+</table>
+
+<h2>10. Feasibility Analysis</h2>
+<table>
+    <tr><th>Dimension</th><th>Assessment</th><th>Verdict</th></tr>
+    <tr><td><strong>Technical</strong></td><td>All technologies are mature and well-supported. Open-source nutrition databases provide reliable data.</td><td style="color:#2E7D32; font-weight:700;">Feasible</td></tr>
+    <tr><td><strong>Economic</strong></td><td>$151K development cost. Freemium model targeting breakeven at 5,000 premium subscribers.</td><td style="color:#2E7D32; font-weight:700;">Feasible</td></tr>
+    <tr><td><strong>Operational</strong></td><td>Self-service app with minimal support overhead. AI automation reduces manual curation.</td><td style="color:#2E7D32; font-weight:700;">Feasible</td></tr>
+</table>
+
+<h2>11. Individual Contributions</h2>
+<table>
+    <tr><th>Team Member</th><th>Contributions</th></tr>
+    <tr><td><strong>Ali Nasser Sabry</strong><br>(24P0248)</td><td>Requirements document (30 functional + 22 non-functional requirements); COCOMO cost estimation document (Basic COCOMO, organic mode, size estimation, calculations, sensitivity analysis); UML Use Case Diagram (draw.io — 12 use cases, 5 actors, include/extend relationships); Final report (assembling all deliverables into one comprehensive document)</td></tr>
+    <tr><td><strong>Mohamed Shaaban</strong><br>(25P0400)</td><td>Project proposal document (objectives, target audience, innovation, value proposition); User stories document (15 stories, all with acceptance criteria); UML Class Diagram (draw.io / PlantUML — 18 classes, 4 enums, all relationships); Prototype GUI (built with Lovable — 10 interactive screens); PowerPoint presentation (10 slides, 10-minute presentation)</td></tr>
+</table>
+
+<h2 class="section-break">12. Conclusion &amp; Future Work</h2>
+<h3>12.1 Conclusion</h3>
+<p>NutriQuest demonstrates the potential of combining AI personalization with gamification to address poor nutrition and dietary habits. Through rigorous software engineering practices, we have:</p>
+<ol>
+    <li>Defined comprehensive requirements (30 functional, 22 non-functional) aligned with real user needs.</li>
+    <li>Developed 15 user stories with detailed acceptance criteria ensuring usability and feasibility.</li>
+    <li>Created UML models (Use Case and Class Diagrams) accurately representing system architecture.</li>
+    <li>Built a functional prototype GUI demonstrating all core features across 10 interactive screens.</li>
+    <li>Estimated project effort at 34.94 person-months and total cost at $151,231 using Basic COCOMO.</li>
+</ol>
+
+<h3>12.2 Future Work</h3>
+<table>
+    <tr><th>Area</th><th>Description</th></tr>
+    <tr><td>Wearable Integration</td><td>Connect with Apple Watch and Fitbit for automated activity tracking</td></tr>
+    <tr><td>Image-Based Food Recognition</td><td>AI camera feature to log meals by photographing food</td></tr>
+    <tr><td>Grocery Delivery Integration</td><td>Link meal plans to online grocery ordering</td></tr>
+    <tr><td>Multi-Language Support</td><td>Arabic, French, Spanish localization</td></tr>
+    <tr><td>Telemedicine</td><td>In-app consultations with registered dietitians</td></tr>
+    <tr><td>Advanced AI</td><td>Reinforcement learning for dynamic quest difficulty optimization</td></tr>
+</table>
+
+<h2>13. References</h2>
+<ol>
+    <li>Boehm, B. W. (1981). <em>Software Engineering Economics</em>. Prentice-Hall.</li>
+    <li>World Health Organization. (2023). <em>Healthy Diet Fact Sheet</em>.</li>
+    <li>Hamari, J., Koivisto, J., &amp; Sarsa, H. (2014). "Does Gamification Work?" <em>47th Hawaii International Conference on System Sciences</em>.</li>
+    <li>U.S. Department of Agriculture. (2024). <em>FoodData Central API Documentation</em>.</li>
+    <li>Deterding, S., Dixon, D., Khaled, R., &amp; Nacke, L. (2011). "From Game Design Elements to Gamefulness." <em>MindTrek '11</em>.</li>
+    <li>Pressman, R. S. &amp; Maxim, B. R. (2020). <em>Software Engineering: A Practitioner's Approach</em> (9th ed.). McGraw-Hill.</li>
+    <li>Grand View Research. (2025). <em>Health and Wellness App Market Size Report</em>.</li>
+</ol>
+
+</body>
+</html>

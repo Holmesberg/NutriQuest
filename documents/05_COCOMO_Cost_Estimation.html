@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cost Estimation — NutriQuest</title>
+    <style>
+        @page { size: A4; margin: 2.5cm 2cm; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 11.5pt; line-height: 1.6; color: #222; max-width: 210mm; margin: 0 auto; padding: 40px 50px; }
+        h1 { font-size: 26pt; color: #1B5E20; text-align: center; }
+        h2 { font-size: 16pt; color: #2E7D32; margin-top: 30px; margin-bottom: 14px; padding-bottom: 6px; border-bottom: 2px solid #4CAF50; }
+        h3 { font-size: 13pt; color: #333; margin-top: 22px; margin-bottom: 10px; }
+        p { margin-bottom: 10px; text-align: justify; }
+        .cover { text-align: center; padding: 60px 0 40px; page-break-after: always; }
+        .cover h1 { font-size: 28pt; margin-bottom: 10px; }
+        .cover .sub { font-size: 13pt; color: #555; }
+        .team-table { margin: 30px auto 0; border-collapse: collapse; }
+        .team-table th, .team-table td { padding: 10px 24px; text-align: left; border: 1px solid #ddd; }
+        .team-table th { background: #2E7D32; color: white; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 10.5pt; }
+        th, td { padding: 9px 12px; text-align: left; border: 1px solid #ddd; vertical-align: top; }
+        th { background: #E8F5E9; color: #1B5E20; font-weight: 700; }
+        tr:nth-child(even) { background: #FAFAFA; }
+        ul, ol { margin: 8px 0 14px 24px; }
+        li { margin-bottom: 5px; }
+        strong { color: #1B5E20; }
+        .section-break { page-break-before: always; }
+        .formula-box {
+            background: #F5F5F5; border: 2px solid #C8E6C9; border-radius: 8px;
+            padding: 18px 24px; margin: 16px 0; text-align: center;
+            font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 14pt;
+        }
+        .result-highlight {
+            background: #E8F5E9; border: 2px solid #4CAF50; border-radius: 8px;
+            padding: 18px 24px; margin: 16px 0; text-align: center;
+        }
+        .result-highlight .big { font-size: 28pt; font-weight: 800; color: #1B5E20; }
+        .result-highlight .label { font-size: 12pt; color: #555; }
+        @media print { body { padding: 0; } }
+    </style>
+</head>
+<body>
+
+<div class="cover">
+    <p class="sub">CSE242 — Advanced Software Engineering | Spring 2026</p>
+    <br>
+    <h1>Cost Estimation Document</h1>
+    <p style="font-size:16pt; color:#43A047; font-weight:700;">Basic COCOMO Model</p>
+    <br>
+    <h1 style="font-size:20pt; color:#43A047;">NutriQuest</h1>
+    <p style="font-size:13pt; color:#666;">AI-Powered Gamified Nutrition &amp; Healthy Eating Platform</p>
+    <table class="team-table">
+        <tr><th>#</th><th>Name</th><th>ID</th></tr>
+        <tr><td>1</td><td>Ali Nasser Sabry</td><td>24P0248</td></tr>
+        <tr><td>2</td><td>Mohamed Shaaban</td><td>25P0400</td></tr>
+    </table>
+</div>
+
+<h2>1. Introduction</h2>
+<p>This document presents the effort and cost estimation for the NutriQuest project using the <strong>Basic COCOMO (Constructive Cost Model)</strong> developed by Barry Boehm (1981). The Basic COCOMO model estimates software development effort based on the estimated size of the software in thousands of delivered source lines of code (KLOC).</p>
+
+<h2>2. Basic COCOMO Model Overview</h2>
+<p>The Basic COCOMO model uses three core formulas:</p>
+
+<div class="formula-box">
+    <strong>Effort (person-months):</strong> E = a &times; (KLOC)<sup>b</sup><br><br>
+    <strong>Development Time (months):</strong> T = c &times; (E)<sup>d</sup><br><br>
+    <strong>Average Staff Size:</strong> S = E / T
+</div>
+
+<p>The coefficients (a, b, c, d) depend on the project type:</p>
+<table>
+    <tr><th>Project Type</th><th>a</th><th>b</th><th>c</th><th>d</th><th>Description</th></tr>
+    <tr><td><strong>Organic</strong></td><td>2.4</td><td>1.05</td><td>2.5</td><td>0.38</td><td>Small teams, familiar environment, flexible requirements</td></tr>
+    <tr><td>Semi-Detached</td><td>3.0</td><td>1.12</td><td>2.5</td><td>0.35</td><td>Medium teams, mixed experience</td></tr>
+    <tr><td>Embedded</td><td>3.6</td><td>1.20</td><td>2.5</td><td>0.32</td><td>Large teams, strict constraints</td></tr>
+</table>
+
+<h2>3. Project Classification</h2>
+<p><strong>NutriQuest is classified as an Organic project</strong> because:</p>
+<ul>
+    <li>Small development team (2 members)</li>
+    <li>Team has prior experience with web/mobile development technologies</li>
+    <li>Requirements are moderately flexible</li>
+    <li>No strict regulatory constraints on the development process</li>
+    <li>The project uses established frameworks and open-source libraries</li>
+</ul>
+
+<h2>4. Size Estimation (KLOC)</h2>
+<p>The estimated size of each module is derived from functional requirements and typical code volumes for similar applications:</p>
+<table>
+    <tr><th>Module</th><th>Description</th><th>Est. LOC</th><th>Justification</th></tr>
+    <tr><td>User Management</td><td>Registration, authentication, profile, sessions</td><td>1,200</td><td>OAuth + JWT + profile CRUD + validation</td></tr>
+    <tr><td>AI Meal Planning Engine</td><td>Recommendation algorithm, plan generation</td><td>2,500</td><td>ML model integration, filtering, optimization</td></tr>
+    <tr><td>Nutrition Tracking</td><td>Food search, logging, daily summary</td><td>1,800</td><td>Database queries, aggregation, UI logic</td></tr>
+    <tr><td>Gamification System</td><td>Quests, XP, levels, achievements, streaks</td><td>2,000</td><td>Complex state machine, progress tracking</td></tr>
+    <tr><td>Leaderboard &amp; Social</td><td>Rankings, friend system, sharing</td><td>800</td><td>Sorted queries, caching, social APIs</td></tr>
+    <tr><td>Quiz Module</td><td>Question bank, quiz flow, scoring</td><td>700</td><td>CRUD operations, randomization, scoring</td></tr>
+    <tr><td>Analytics &amp; Reporting</td><td>Charts, weekly reports, visualization</td><td>600</td><td>Data aggregation, chart rendering</td></tr>
+    <tr><td>Frontend UI</td><td>All screens, navigation, responsive design</td><td>2,400</td><td>10+ screens, animations, responsive layout</td></tr>
+    <tr><td>API Layer &amp; Infrastructure</td><td>REST endpoints, middleware, config</td><td>1,000</td><td>Express routes, middleware, configs</td></tr>
+    <tr><td colspan="2"><strong>Total</strong></td><td><strong>13,000</strong></td><td></td></tr>
+</table>
+
+<div class="result-highlight">
+    <div class="big">13 KLOC</div>
+    <div class="label">Total Estimated Software Size</div>
+</div>
+
+<h2 class="section-break">5. COCOMO Calculations</h2>
+
+<h3>5.1 Effort Estimation</h3>
+<div class="formula-box">
+    E = a &times; (KLOC)<sup>b</sup><br>
+    E = 2.4 &times; (13)<sup>1.05</sup><br>
+    E = 2.4 &times; 14.56<br>
+    <strong>E = 34.94 person-months</strong>
+</div>
+
+<h3>5.2 Development Time Estimation</h3>
+<div class="formula-box">
+    T = c &times; (E)<sup>d</sup><br>
+    T = 2.5 &times; (34.94)<sup>0.38</sup><br>
+    T = 2.5 &times; 3.88<br>
+    <strong>T = 9.70 months</strong>
+</div>
+
+<h3>5.3 Average Staff Size</h3>
+<div class="formula-box">
+    S = E / T<br>
+    S = 34.94 / 9.70<br>
+    <strong>S &asymp; 3.6 persons (approximately 4 developers)</strong>
+</div>
+
+<h2>6. Cost Estimation</h2>
+
+<h3>6.1 Labor Cost</h3>
+<table>
+    <tr><th>Parameter</th><th>Value</th></tr>
+    <tr><td>Average Monthly Developer Cost</td><td>$3,500 / month</td></tr>
+    <tr><td>Total Effort</td><td>34.94 person-months</td></tr>
+    <tr><td><strong>Total Labor Cost</strong></td><td><strong>$122,290</strong></td></tr>
+</table>
+
+<h3>6.2 Non-Labor Costs</h3>
+<table>
+    <tr><th>Cost Item</th><th>Monthly Cost</th><th>Duration</th><th>Total</th></tr>
+    <tr><td>Cloud Infrastructure (AWS)</td><td>$500</td><td>9.70 months</td><td>$4,850</td></tr>
+    <tr><td>Third-Party APIs (Nutrition DB)</td><td>$100</td><td>9.70 months</td><td>$970</td></tr>
+    <tr><td>Development Tools &amp; Licenses</td><td>$200</td><td>9.70 months</td><td>$1,940</td></tr>
+    <tr><td>Testing &amp; QA Tools</td><td>$150</td><td>9.70 months</td><td>$1,455</td></tr>
+    <tr><td colspan="3"><strong>Subtotal Non-Labor</strong></td><td><strong>$9,215</strong></td></tr>
+</table>
+
+<h3>6.3 Total Project Cost</h3>
+<table>
+    <tr><th>Category</th><th>Cost</th></tr>
+    <tr><td>Labor</td><td>$122,290</td></tr>
+    <tr><td>Non-Labor</td><td>$9,215</td></tr>
+    <tr><td>Contingency (15%)</td><td>$19,726</td></tr>
+    <tr><td><strong>Total Estimated Project Cost</strong></td><td><strong>$151,231</strong></td></tr>
+</table>
+
+<div class="result-highlight">
+    <div class="big">$151,231</div>
+    <div class="label">Total Estimated Project Cost</div>
+</div>
+
+<h2>7. Summary Table</h2>
+<table>
+    <tr><th>Metric</th><th>Value</th></tr>
+    <tr><td>Project Type</td><td>Organic</td></tr>
+    <tr><td>Estimated Size</td><td>13 KLOC</td></tr>
+    <tr><td>Effort</td><td>34.94 person-months</td></tr>
+    <tr><td>Development Time</td><td>9.70 months</td></tr>
+    <tr><td>Average Team Size</td><td>~4 persons</td></tr>
+    <tr><td>Total Labor Cost</td><td>$122,290</td></tr>
+    <tr><td>Total Non-Labor Cost</td><td>$9,215</td></tr>
+    <tr><td>Contingency (15%)</td><td>$19,726</td></tr>
+    <tr><td><strong>Total Project Cost</strong></td><td><strong>$151,231</strong></td></tr>
+</table>
+
+<h2 class="section-break">8. Sensitivity Analysis</h2>
+<p>To understand how size estimation uncertainty affects the project, we compute COCOMO estimates for &plusmn;20% KLOC variation:</p>
+<table>
+    <tr><th>Scenario</th><th>KLOC</th><th>Effort (PM)</th><th>Time (Months)</th><th>Staff</th><th>Labor Cost</th><th>Total Cost</th></tr>
+    <tr><td>Optimistic (-20%)</td><td>10.4</td><td>27.27</td><td>8.88</td><td>3.1</td><td>$95,445</td><td>$120,259</td></tr>
+    <tr><td><strong>Baseline</strong></td><td><strong>13.0</strong></td><td><strong>34.94</strong></td><td><strong>9.70</strong></td><td><strong>3.6</strong></td><td><strong>$122,290</strong></td><td><strong>$151,231</strong></td></tr>
+    <tr><td>Pessimistic (+20%)</td><td>15.6</td><td>43.06</td><td>10.49</td><td>4.1</td><td>$150,710</td><td>$183,914</td></tr>
+</table>
+
+<h2>9. Assumptions &amp; Limitations</h2>
+
+<h3>Assumptions</h3>
+<ol>
+    <li>Developer productivity is average for the chosen technology stack (Node.js, React Native, Python).</li>
+    <li>Requirements are relatively stable with minimal scope creep.</li>
+    <li>Team members work full-time (40 hours/week).</li>
+    <li>Cost figures are based on average regional developer salaries.</li>
+</ol>
+
+<h3>Limitations of Basic COCOMO</h3>
+<ol>
+    <li><strong>Single variable model:</strong> Only considers project size (KLOC), ignoring effort multipliers like team experience, tool maturity, and requirement volatility.</li>
+    <li><strong>LOC estimation uncertainty:</strong> Line counts are approximate and may vary significantly during implementation.</li>
+    <li><strong>No adjustment factors:</strong> Unlike Intermediate COCOMO, Basic COCOMO does not account for 15 cost driver attributes.</li>
+</ol>
+<p>Despite these limitations, Basic COCOMO provides a reasonable order-of-magnitude estimate suitable for initial project planning and budgeting.</p>
+
+<h2>10. Conclusion</h2>
+<p>The Basic COCOMO analysis estimates NutriQuest as a moderately sized organic software project requiring approximately <strong>35 person-months of effort</strong> over a <strong>10-month development period</strong> with a total cost of approximately <strong>$151,000</strong>. These estimates provide a solid foundation for project planning, resource allocation, and stakeholder communication. The sensitivity analysis confirms that the project remains feasible even under pessimistic size assumptions.</p>
+
+</body>
+</html>

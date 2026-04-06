@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriQuest - AI-Powered Gamified Nutrition</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Splash / Login Screen -->
+    <div id="screen-login" class="screen active">
+        <div class="login-container">
+            <div class="login-logo">
+                <div class="logo-icon"><i class="fas fa-seedling"></i></div>
+                <h1>NutriQuest</h1>
+                <p class="tagline">AI-Powered Gamified Nutrition</p>
+            </div>
+            <div class="login-form">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="login-email" placeholder="Email Address" value="ali@nutriquest.com">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="Password" value="password123">
+                </div>
+                <button class="btn-primary" onclick="navigateTo('screen-dashboard')">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+                <button class="btn-secondary" onclick="navigateTo('screen-register')">
+                    Create Account
+                </button>
+                <a href="#" class="forgot-link">Forgot Password?</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Screen -->
+    <div id="screen-register" class="screen">
+        <div class="register-container">
+            <button class="back-btn" onclick="navigateTo('screen-login')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h2>Join NutriQuest</h2>
+            <p class="subtitle">Start your nutrition journey today</p>
+            <div class="register-form">
+                <div class="input-row">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" placeholder="First Name">
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" placeholder="Last Name">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="Email Address">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Create Password">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-birthday-cake"></i>
+                    <input type="date" placeholder="Date of Birth">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-weight"></i>
+                    <select>
+                        <option value="">Select Goal</option>
+                        <option value="lose">Lose Weight</option>
+                        <option value="maintain">Maintain Weight</option>
+                        <option value="gain">Gain Muscle</option>
+                        <option value="health">Improve Health</option>
+                    </select>
+                </div>
+                <div class="dietary-tags">
+                    <p>Dietary Preferences:</p>
+                    <div class="tag-grid">
+                        <span class="tag" onclick="this.classList.toggle('active')">Vegetarian</span>
+                        <span class="tag" onclick="this.classList.toggle('active')">Vegan</span>
+                        <span class="tag" onclick="this.classList.toggle('active')">Gluten-Free</span>
+                        <span class="tag" onclick="this.classList.toggle('active')">Dairy-Free</span>
+                        <span class="tag" onclick="this.classList.toggle('active')">Keto</span>
+                        <span class="tag" onclick="this.classList.toggle('active')">Halal</span>
+                        <span class="tag" onclick="this.classList.toggle('active')">Nut-Free</span>
+                        <span class="tag" onclick="this.classList.toggle('active')">Low-Sodium</span>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="navigateTo('screen-dashboard')">
+                    <i class="fas fa-rocket"></i> Start Your Quest
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="screen-dashboard" class="screen">
+        <div class="app-header">
+            <div class="header-left">
+                <div class="avatar" onclick="navigateTo('screen-profile')">AN</div>
+                <div>
+                    <p class="greeting">Good Morning!</p>
+                    <h3>Ali Nasser</h3>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="streak-badge">
+                    <i class="fas fa-fire"></i> 12
+                </div>
+                <div class="notification-bell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notif-dot"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            <!-- Level Progress -->
+            <div class="level-card">
+                <div class="level-info">
+                    <span class="level-badge">Level 8</span>
+                    <span class="level-title">Nutrition Explorer</span>
+                    <span class="xp-text">2,450 / 3,000 XP</span>
+                </div>
+                <div class="xp-bar">
+                    <div class="xp-fill" style="width: 82%"></div>
+                </div>
+            </div>
+
+            <!-- Daily Summary Cards -->
+            <div class="summary-grid">
+                <div class="summary-card calories">
+                    <div class="summary-icon"><i class="fas fa-fire-alt"></i></div>
+                    <div class="summary-value">1,450</div>
+                    <div class="summary-label">of 2,100 kcal</div>
+                    <div class="mini-progress">
+                        <div class="mini-fill" style="width: 69%"></div>
+                    </div>
+                </div>
+                <div class="summary-card protein">
+                    <div class="summary-icon"><i class="fas fa-drumstick-bite"></i></div>
+                    <div class="summary-value">85g</div>
+                    <div class="summary-label">of 130g protein</div>
+                    <div class="mini-progress">
+                        <div class="mini-fill" style="width: 65%"></div>
+                    </div>
+                </div>
+                <div class="summary-card water">
+                    <div class="summary-icon"><i class="fas fa-tint"></i></div>
+                    <div class="summary-value">5</div>
+                    <div class="summary-label">of 8 glasses</div>
+                    <div class="mini-progress">
+                        <div class="mini-fill" style="width: 62%"></div>
+                    </div>
+                </div>
+                <div class="summary-card steps">
+                    <div class="summary-icon"><i class="fas fa-shoe-prints"></i></div>
+                    <div class="summary-value">6,200</div>
+                    <div class="summary-label">of 10,000 steps</div>
+                    <div class="mini-progress">
+                        <div class="mini-fill" style="width: 62%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Quests -->
+            <div class="section-header">
+                <h3><i class="fas fa-scroll"></i> Active Quests</h3>
+                <a href="#" onclick="navigateTo('screen-quests')">View All</a>
+            </div>
+            <div class="quest-list">
+                <div class="quest-card">
+                    <div class="quest-icon daily"><i class="fas fa-apple-alt"></i></div>
+                    <div class="quest-info">
+                        <h4>Fruit Fiesta</h4>
+                        <p>Eat 3 different fruits today</p>
+                        <div class="quest-progress">
+                            <div class="quest-fill" style="width: 66%"></div>
+                        </div>
+                    </div>
+                    <div class="quest-reward">
+                        <span>+50 XP</span>
+                    </div>
+                </div>
+                <div class="quest-card">
+                    <div class="quest-icon weekly"><i class="fas fa-carrot"></i></div>
+                    <div class="quest-info">
+                        <h4>Veggie Warrior</h4>
+                        <p>Include vegetables in every meal for 7 days</p>
+                        <div class="quest-progress">
+                            <div class="quest-fill" style="width: 43%"></div>
+                        </div>
+                    </div>
+                    <div class="quest-reward">
+                        <span>+200 XP</span>
+                    </div>
+                </div>
+                <div class="quest-card">
+                    <div class="quest-icon special"><i class="fas fa-brain"></i></div>
+                    <div class="quest-info">
+                        <h4>Nutrition Guru</h4>
+                        <p>Score 100% on the Vitamins quiz</p>
+                        <div class="quest-progress">
+                            <div class="quest-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="quest-reward">
+                        <span>+150 XP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Recommendation -->
+            <div class="ai-card">
+                <div class="ai-header">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Insight</span>
+                </div>
+                <p>Based on your intake today, you're low on <strong>Vitamin C</strong> and <strong>Iron</strong>. Consider adding spinach salad or bell peppers to your next meal!</p>
+                <button class="btn-small" onclick="navigateTo('screen-mealplan')">View Suggested Meals</button>
+            </div>
+
+            <!-- Macro Chart -->
+            <div class="section-header">
+                <h3><i class="fas fa-chart-pie"></i> Today's Macros</h3>
+            </div>
+            <div class="macro-chart-container">
+                <div class="macro-donut">
+                    <canvas id="macroChart" width="180" height="180"></canvas>
+                    <div class="donut-center">
+                        <span class="donut-value">1,450</span>
+                        <span class="donut-label">kcal</span>
+                    </div>
+                </div>
+                <div class="macro-legend">
+                    <div class="legend-item">
+                        <span class="legend-color" style="background:#4CAF50"></span>
+                        <span>Protein: 85g (34%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background:#FF9800"></span>
+                        <span>Carbs: 160g (44%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background:#2196F3"></span>
+                        <span>Fats: 48g (22%)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="navigateTo('screen-dashboard')">
+                <i class="fas fa-home"></i><span>Home</span>
+            </div>
+            <div class="nav-item" onclick="navigateTo('screen-mealplan')">
+                <i class="fas fa-utensils"></i><span>Meals</span>
+            </div>
+            <div class="nav-item" onclick="navigateTo('screen-tracker')">
+                <i class="fas fa-plus-circle fa-lg"></i><span>Track</span>
+            </div>
+            <div class="nav-item" onclick="navigateTo('screen-quests')">
+                <i class="fas fa-trophy"></i><span>Quests</span>
+            </div>
+            <div class="nav-item" onclick="navigateTo('screen-leaderboard')">
+                <i class="fas fa-medal"></i><span>Rank</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Meal Plan Screen -->
+    <div id="screen-mealplan" class="screen">
+        <div class="app-header">
+            <button class="back-btn" onclick="navigateTo('screen-dashboard')"><i class="fas fa-arrow-left"></i></button>
+            <h3>AI Meal Planner</h3>
+            <button class="icon-btn"><i class="fas fa-sliders-h"></i></button>
+        </div>
+        <div class="meal-content">
+            <div class="meal-date-selector">
+                <button class="date-arrow"><i class="fas fa-chevron-left"></i></button>
+                <div class="date-display">
+                    <span class="date-day">Today</span>
+                    <span class="date-full">April 6, 2026</span>
+                </div>
+                <button class="date-arrow"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <div class="ai-suggestion-banner">
+                <i class="fas fa-magic"></i>
+                <span>AI-optimized for your goals: <strong>Lose Weight</strong></span>
+                <button onclick="showToast('Regenerating meal plan...')"><i class="fas fa-sync-alt"></i></button>
+            </div>
+
+            <div class="meal-section">
+                <div class="meal-time-header">
+                    <i class="fas fa-sun"></i>
+                    <h4>Breakfast</h4>
+                    <span class="meal-cals">420 kcal</span>
+                </div>
+                <div class="meal-item">
+                    <div class="meal-img">🥣</div>
+                    <div class="meal-details">
+                        <h5>Greek Yogurt Parfait</h5>
+                        <p>Greek yogurt, granola, mixed berries, honey</p>
+                        <div class="meal-macros">
+                            <span class="macro-tag protein">P: 28g</span>
+                            <span class="macro-tag carbs">C: 45g</span>
+                            <span class="macro-tag fats">F: 12g</span>
+                        </div>
+                    </div>
+                    <button class="check-btn checked"><i class="fas fa-check"></i></button>
+                </div>
+            </div>
+
+            <div class="meal-section">
+                <div class="meal-time-header">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h4>Lunch</h4>
+                    <span class="meal-cals">580 kcal</span>
+                </div>
+                <div class="meal-item">
+                    <div class="meal-img">🥗</div>
+                    <div class="meal-details">
+                        <h5>Grilled Chicken Quinoa Bowl</h5>
+                        <p>Chicken breast, quinoa, avocado, spinach, cherry tomatoes</p>
+                        <div class="meal-macros">
+                            <span class="macro-tag protein">P: 42g</span>
+                            <span class="macro-tag carbs">C: 55g</span>
+                            <span class="macro-tag fats">F: 18g</span>
+                        </div>
+                    </div>
+                    <button class="check-btn checked"><i class="fas fa-check"></i></button>
+                </div>
+            </div>
+
+            <div class="meal-section">
+                <div class="meal-time-header">
+                    <i class="fas fa-cookie-bite"></i>
+                    <h4>Snack</h4>
+                    <span class="meal-cals">180 kcal</span>
+                </div>
+                <div class="meal-item">
+                    <div class="meal-img">🍎</div>
+                    <div class="meal-details">
+                        <h5>Apple & Almond Butter</h5>
+                        <p>1 medium apple, 2 tbsp almond butter</p>
+                        <div class="meal-macros">
+                            <span class="macro-tag protein">P: 5g</span>
+                            <span class="macro-tag carbs">C: 28g</span>
+                            <span class="macro-tag fats">F: 8g</span>
+                        </div>
+                    </div>
+                    <button class="check-btn"><i class="fas fa-check"></i></button>
+                </div>
+            </div>
+
+            <div class="meal-section">
+                <div class="meal-time-header">
+                    <i class="fas fa-moon"></i>
+                    <h4>Dinner</h4>
+                    <span class="meal-cals">550 kcal</span>
+                </div>
+                <div class="meal-item">
+                    <div class="meal-img">🐟</div>
+                    <div class="meal-details">
+                        <h5>Baked Salmon with Sweet Potato</h5>
+                        <p>Salmon fillet, roasted sweet potato, steamed broccoli</p>
+                        <div class="meal-macros">
+                            <span class="macro-tag protein">P: 38g</span>
+                            <span class="macro-tag carbs">C: 42g</span>
+                            <span class="macro-tag fats">F: 22g</span>
+                        </div>
+                    </div>
+                    <button class="check-btn"><i class="fas fa-check"></i></button>
+                </div>
+            </div>
+
+            <div class="daily-total">
+                <h4>Daily Total</h4>
+                <div class="total-grid">
+                    <div><strong>1,730</strong> kcal</div>
+                    <div><strong>113g</strong> protein</div>
+                    <div><strong>170g</strong> carbs</div>
+                    <div><strong>60g</strong> fats</div>
+                </div>
+            </div>
+        </div>
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="navigateTo('screen-dashboard')"><i class="fas fa-home"></i><span>Home</span></div>
+            <div class="nav-item active" onclick="navigateTo('screen-mealplan')"><i class="fas fa-utensils"></i><span>Meals</span></div>
+            <div class="nav-item" onclick="navigateTo('screen-tracker')"><i class="fas fa-plus-circle fa-lg"></i><span>Track</span></div>
+            <div class="nav-item" onclick="navigateTo('screen-quests')"><i class="fas fa-trophy"></i><span>Quests</span></div>
+            <div class="nav-item" onclick="navigateTo('screen-leaderboard')"><i class="fas fa-medal"></i><span>Rank</span></div>
+        </nav>
+    </div>
+
+    <!-- Nutrition Tracker Screen -->
+    <div id="screen-tracker" class="screen">
+        <div class="app-header">
+            <button class="back-btn" onclick="navigateTo('screen-dashboard')"><i class="fas fa-arrow-left"></i></button>
+            <h3>Track Nutrition</h3>
+            <button class="icon-btn"><i class="fas fa-history"></i></button>
+        </div>
+        <div class="tracker-content">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="food-search" placeholder="Search food or scan barcode..." oninput="filterFoods()">
+                <button class="scan-btn"><i class="fas fa-barcode"></i></button>
+            </div>
+
+            <div class="quick-add-section">
+                <h4>Quick Add</h4>
+                <div class="quick-grid">
+                    <div class="quick-item" onclick="addFoodItem('Water', 0, '1 glass')">
+                        <span class="quick-emoji">💧</span>
+                        <span>Water</span>
+                    </div>
+                    <div class="quick-item" onclick="addFoodItem('Coffee', 5, '1 cup')">
+                        <span class="quick-emoji">☕</span>
+                        <span>Coffee</span>
+                    </div>
+                    <div class="quick-item" onclick="addFoodItem('Banana', 105, '1 medium')">
+                        <span class="quick-emoji">🍌</span>
+                        <span>Banana</span>
+                    </div>
+                    <div class="quick-item" onclick="addFoodItem('Egg', 78, '1 large')">
+                        <span class="quick-emoji">🥚</span>
+                        <span>Egg</span>
+                    </div>
+                    <div class="quick-item" onclick="addFoodItem('Rice', 206, '1 cup')">
+                        <span class="quick-emoji">🍚</span>
+                        <span>Rice</span>
+                    </div>
+                    <div class="quick-item" onclick="addFoodItem('Chicken', 165, '100g')">
+                        <span class="quick-emoji">🍗</span>
+                        <span>Chicken</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="food-database" id="food-database">
+                <h4>Food Database</h4>
+                <div class="food-item" onclick="addFoodItem('Grilled Chicken Breast', 165, '100g')">
+                    <div class="food-icon">🍗</div>
+                    <div class="food-info">
+                        <h5>Grilled Chicken Breast</h5>
+                        <p>165 kcal per 100g | P:31g C:0g F:3.6g</p>
+                    </div>
+                    <button class="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="food-item" onclick="addFoodItem('Brown Rice', 216, '1 cup cooked')">
+                    <div class="food-icon">🍚</div>
+                    <div class="food-info">
+                        <h5>Brown Rice</h5>
+                        <p>216 kcal per cup | P:5g C:45g F:1.8g</p>
+                    </div>
+                    <button class="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="food-item" onclick="addFoodItem('Avocado', 240, '1 whole')">
+                    <div class="food-icon">🥑</div>
+                    <div class="food-info">
+                        <h5>Avocado</h5>
+                        <p>240 kcal per whole | P:3g C:13g F:22g</p>
+                    </div>
+                    <button class="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="food-item" onclick="addFoodItem('Salmon Fillet', 208, '100g')">
+                    <div class="food-icon">🐟</div>
+                    <div class="food-info">
+                        <h5>Salmon Fillet</h5>
+                        <p>208 kcal per 100g | P:20g C:0g F:13g</p>
+                    </div>
+                    <button class="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="food-item" onclick="addFoodItem('Greek Yogurt', 100, '170g')">
+                    <div class="food-icon">🥛</div>
+                    <div class="food-info">
+                        <h5>Greek Yogurt (Plain)</h5>
+                        <p>100 kcal per 170g | P:17g C:6g F:0.7g</p>
+                    </div>
+                    <button class="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+
+            <div id="tracked-items" class="tracked-section" style="display:none">
+                <h4>Today's Log</h4>
+                <div id="tracked-list"></div>
+                <div id="tracked-total" class="tracked-total"></div>
+            </div>
+        </div>
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="navigateTo('screen-dashboard')"><i class="fas fa-home"></i><span>Home</span></div>
+            <div class="nav-item" onclick="navigateTo('screen-mealplan')"><i class="fas fa-utensils"></i><span>Meals</span></div>
+            <div class="nav-item active" onclick="navigateTo('screen-tracker')"><i class="fas fa-plus-circle fa-lg"></i><span>Track</span></div>
+            <div class="nav-item" onclick="navigateTo('screen-quests')"><i class="fas fa-trophy"></i><span>Quests</span></div>
+            <div class="nav-item" onclick="navigateTo('screen-leaderboard')"><i class="fas fa-medal"></i><span>Rank</span></div>
+        </nav>
+    </div>
+
+    <!-- Quests Screen -->
+    <div id="screen-quests" class="screen">
+        <div class="app-header">
+            <button class="back-btn" onclick="navigateTo('screen-dashboard')"><i class="fas fa-arrow-left"></i></button>
+            <h3>Quests & Challenges</h3>
+            <button class="icon-btn"><i class="fas fa-filter"></i></button>
+        </div>
+        <div class="quests-content">
+            <div class="quest-tabs">
+                <button class="quest-tab active" onclick="switchQuestTab(this, 'daily')">Daily</button>
+                <button class="quest-tab" onclick="switchQuestTab(this, 'weekly')">Weekly</button>
+                <button class="quest-tab" onclick="switchQuestTab(this, 'special')">Special</button>
+                <button class="quest-tab" onclick="switchQuestTab(this, 'completed')">Done</button>
+            </div>
+
+            <div id="quest-daily" class="quest-panel active">
+                <div class="quest-card-full">
+                    <div class="quest-card-header">
+                        <span class="quest-difficulty easy">Easy</span>
+                        <span class="quest-xp"><i class="fas fa-star"></i> 50 XP</span>
+                    </div>
+                    <h4><i class="fas fa-apple-alt"></i> Fruit Fiesta</h4>
+                    <p>Eat 3 different fruits today</p>
+                    <div class="quest-progress-bar">
+                        <div class="quest-progress-fill" style="width:66%"></div>
+                        <span>2/3</span>
+                    </div>
+                    <div class="quest-actions">
+                        <button class="btn-small" onclick="showToast('Progress updated! +1 fruit logged')">Log Fruit</button>
+                    </div>
+                </div>
+
+                <div class="quest-card-full">
+                    <div class="quest-card-header">
+                        <span class="quest-difficulty medium">Medium</span>
+                        <span class="quest-xp"><i class="fas fa-star"></i> 100 XP</span>
+                    </div>
+                    <h4><i class="fas fa-tint"></i> Hydration Hero</h4>
+                    <p>Drink 8 glasses of water today</p>
+                    <div class="quest-progress-bar">
+                        <div class="quest-progress-fill" style="width:62%"></div>
+                        <span>5/8</span>
+                    </div>
+                    <div class="quest-actions">
+                        <button class="btn-small" onclick="showToast('Water logged! +1 glass')">Log Water</button>
+                    </div>
+                </div>
+
+                <div class="quest-card-full">
+                    <div class="quest-card-header">
+                        <span class="quest-difficulty hard">Hard</span>
+                        <span class="quest-xp"><i class="fas fa-star"></i> 150 XP</span>
+                    </div>
+                    <h4><i class="fas fa-ban"></i> Sugar Detox</h4>
+                    <p>Stay under 25g of added sugar today</p>
+                    <div class="quest-progress-bar">
+                        <div class="quest-progress-fill" style="width:40%"></div>
+                        <span>10g / 25g</span>
+                    </div>
+                </div>
+
+                <div class="quest-card-full">
+                    <div class="quest-card-header">
+                        <span class="quest-difficulty easy">Easy</span>
+                        <span class="quest-xp"><i class="fas fa-star"></i> 30 XP</span>
+                    </div>
+                    <h4><i class="fas fa-book-open"></i> Knowledge Bite</h4>
+                    <p>Complete 1 nutrition quiz question</p>
+                    <div class="quest-progress-bar">
+                        <div class="quest-progress-fill" style="width:0%"></div>
+                        <span>0/1</span>
+                    </div>
+                    <div class="quest-actions">
+                        <button class="btn-small" onclick="navigateTo('screen-quiz')">Take Quiz</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quest-weekly" class="quest-panel">
+                <div class="quest-card-full">
+                    <div class="quest-card-header">
+                        <span class="quest-difficulty medium">Medium</span>
+                        <span class="quest-xp"><i class="fas fa-star"></i> 200 XP</span>
+                    </div>
+                    <h4><i class="fas fa-carrot"></i> Veggie Warrior</h4>
+                    <p>Include vegetables in every meal for 7 days</p>
+                    <div class="quest-progress-bar">
+                        <div class="quest-progress-fill" style="width:43%"></div>
+                        <span>3/7 days</span>
+                    </div>
+                </div>
+                <div class="quest-card-full">
+                    <div class="quest-card-header">
+                        <span class="quest-difficulty hard">Hard</span>
+                        <span class="quest-xp"><i class="fas fa-star"></i> 500 XP</span>
+                    </div>
+                    <h4><i class="fas fa-bullseye"></i> Macro Master</h4>
+                    <p>Hit your macro targets within 5% for 5 days this week</p>
+                    <div class="quest-progress-bar">
+                        <div class="quest-progress-fill" style="width:40%"></div>
+                        <span>2/5 days</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quest-special" class="quest-panel">
+                <div class="quest-card-full special-quest">
+                    <div class="quest-card-header">
+                        <span class="quest-difficulty legendary">Legendary</span>
+                        <span class="quest-xp"><i class="fas fa-star"></i> 1000 XP</span>
+                    </div>
+                    <h4><i class="fas fa-crown"></i> 30-Day Nutrition Champion</h4>
+                    <p>Log your meals every day for 30 consecutive days</p>
+                    <div class="quest-progress-bar">
+                        <div class="quest-progress-fill" style="width:40%"></div>
+                        <span>12/30 days</span>
+                    </div>
+                    <div class="quest-reward-preview">
+                        <span>Reward: Exclusive "Champion" badge + Custom avatar frame</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quest-completed" class="quest-panel">
+                <div class="quest-card-full completed">
+                    <div class="quest-card-header">
+                        <span class="quest-difficulty easy">Easy</span>
+                        <span class="quest-xp completed-xp"><i class="fas fa-check-circle"></i> +50 XP</span>
+                    </div>
+                    <h4><i class="fas fa-egg"></i> Protein Power</h4>
+                    <p>Eat 100g of protein in a day</p>
+                    <div class="quest-completed-badge"><i class="fas fa-trophy"></i> Completed Yesterday</div>
+                </div>
+            </div>
+        </div>
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="navigateTo('screen-dashboard')"><i class="fas fa-home"></i><span>Home</span></div>
+            <div class="nav-item" onclick="navigateTo('screen-mealplan')"><i class="fas fa-utensils"></i><span>Meals</span></div>
+            <div class="nav-item" onclick="navigateTo('screen-tracker')"><i class="fas fa-plus-circle fa-lg"></i><span>Track</span></div>
+            <div class="nav-item active" onclick="navigateTo('screen-quests')"><i class="fas fa-trophy"></i><span>Quests</span></div>
+            <div class="nav-item" onclick="navigateTo('screen-leaderboard')"><i class="fas fa-medal"></i><span>Rank</span></div>
+        </nav>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="screen-quiz" class="screen">
+        <div class="app-header">
+            <button class="back-btn" onclick="navigateTo('screen-quests')"><i class="fas fa-arrow-left"></i></button>
+            <h3>Nutrition Quiz</h3>
+            <div class="quiz-score">Score: <span id="quiz-score">0</span>/5</div>
+        </div>
+        <div class="quiz-content">
+            <div class="quiz-progress-header">
+                <span>Question <span id="quiz-current">1</span> of 5</span>
+                <div class="quiz-progress-bar">
+                    <div id="quiz-progress-fill" class="quiz-progress-fill" style="width:20%"></div>
+                </div>
+            </div>
+            <div id="quiz-question" class="quiz-question">
+                <h3>Which vitamin is primarily obtained from sunlight exposure?</h3>
+            </div>
+            <div id="quiz-options" class="quiz-options">
+                <button class="quiz-option" onclick="answerQuiz(this, false)">Vitamin A</button>
+                <button class="quiz-option" onclick="answerQuiz(this, false)">Vitamin B12</button>
+                <button class="quiz-option" onclick="answerQuiz(this, true)">Vitamin D</button>
+                <button class="quiz-option" onclick="answerQuiz(this, false)">Vitamin K</button>
+            </div>
+            <div id="quiz-feedback" class="quiz-feedback" style="display:none">
+                <p id="quiz-feedback-text"></p>
+                <button class="btn-primary" onclick="nextQuestion()">Next Question</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Screen -->
+    <div id="screen-leaderboard" class="screen">
+        <div class="app-header">
+            <button class="back-btn" onclick="navigateTo('screen-dashboard')"><i class="fas fa-arrow-left"></i></button>
+            <h3>Leaderboard</h3>
+            <button class="icon-btn"><i class="fas fa-users"></i></button>
+        </div>
+        <div class="leaderboard-content">
+            <div class="leaderboard-tabs">
+                <button class="lb-tab active">This Week</button>
+                <button class="lb-tab">This Month</button>
+                <button class="lb-tab">All Time</button>
+            </div>
+
+            <div class="podium">
+                <div class="podium-item second">
+                    <div class="podium-avatar">SK</div>
+                    <div class="podium-name">Sara K.</div>
+                    <div class="podium-xp">4,820 XP</div>
+                    <div class="podium-stand">2</div>
+                </div>
+                <div class="podium-item first">
+                    <div class="podium-crown"><i class="fas fa-crown"></i></div>
+                    <div class="podium-avatar gold">MR</div>
+                    <div class="podium-name">Mohammed R.</div>
+                    <div class="podium-xp">5,340 XP</div>
+                    <div class="podium-stand">1</div>
+                </div>
+                <div class="podium-item third">
+                    <div class="podium-avatar">LW</div>
+                    <div class="podium-name">Layla W.</div>
+                    <div class="podium-xp">4,150 XP</div>
+                    <div class="podium-stand">3</div>
+                </div>
+            </div>
+
+            <div class="ranking-list">
+                <div class="rank-item">
+                    <span class="rank-num">4</span>
+                    <div class="rank-avatar">OA</div>
+                    <div class="rank-info">
+                        <h5>Omar A.</h5>
+                        <p>Level 9 - Nutrition Expert</p>
+                    </div>
+                    <span class="rank-xp">3,900 XP</span>
+                </div>
+                <div class="rank-item highlight">
+                    <span class="rank-num">5</span>
+                    <div class="rank-avatar you">AN</div>
+                    <div class="rank-info">
+                        <h5>Ali Nasser (You)</h5>
+                        <p>Level 8 - Nutrition Explorer</p>
+                    </div>
+                    <span class="rank-xp">2,450 XP</span>
+                </div>
+                <div class="rank-item">
+                    <span class="rank-num">6</span>
+                    <div class="rank-avatar">FH</div>
+                    <div class="rank-info">
+                        <h5>Fatima H.</h5>
+                        <p>Level 7 - Health Seeker</p>
+                    </div>
+                    <span class="rank-xp">2,100 XP</span>
+                </div>
+                <div class="rank-item">
+                    <span class="rank-num">7</span>
+                    <div class="rank-avatar">MS</div>
+                    <div class="rank-info">
+                        <h5>Mohamed S.</h5>
+                        <p>Level 7 - Health Seeker</p>
+                    </div>
+                    <span class="rank-xp">1,980 XP</span>
+                </div>
+                <div class="rank-item">
+                    <span class="rank-num">8</span>
+                    <div class="rank-avatar">NA</div>
+                    <div class="rank-info">
+                        <h5>Nour A.</h5>
+                        <p>Level 6 - Food Apprentice</p>
+                    </div>
+                    <span class="rank-xp">1,650 XP</span>
+                </div>
+            </div>
+        </div>
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="navigateTo('screen-dashboard')"><i class="fas fa-home"></i><span>Home</span></div>
+            <div class="nav-item" onclick="navigateTo('screen-mealplan')"><i class="fas fa-utensils"></i><span>Meals</span></div>
+            <div class="nav-item" onclick="navigateTo('screen-tracker')"><i class="fas fa-plus-circle fa-lg"></i><span>Track</span></div>
+            <div class="nav-item" onclick="navigateTo('screen-quests')"><i class="fas fa-trophy"></i><span>Quests</span></div>
+            <div class="nav-item active" onclick="navigateTo('screen-leaderboard')"><i class="fas fa-medal"></i><span>Rank</span></div>
+        </nav>
+    </div>
+
+    <!-- Achievements Screen -->
+    <div id="screen-achievements" class="screen">
+        <div class="app-header">
+            <button class="back-btn" onclick="navigateTo('screen-profile')"><i class="fas fa-arrow-left"></i></button>
+            <h3>Achievements</h3>
+            <span class="badge-count">8/24</span>
+        </div>
+        <div class="achievements-content">
+            <div class="achievement-category">
+                <h4>Nutrition Milestones</h4>
+                <div class="badge-grid">
+                    <div class="badge-item earned">
+                        <div class="badge-icon"><i class="fas fa-seedling"></i></div>
+                        <span>First Meal</span>
+                    </div>
+                    <div class="badge-item earned">
+                        <div class="badge-icon"><i class="fas fa-fire"></i></div>
+                        <span>7-Day Streak</span>
+                    </div>
+                    <div class="badge-item earned">
+                        <div class="badge-icon"><i class="fas fa-apple-alt"></i></div>
+                        <span>Fruit Lover</span>
+                    </div>
+                    <div class="badge-item">
+                        <div class="badge-icon locked"><i class="fas fa-lock"></i></div>
+                        <span>30-Day Streak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="achievement-category">
+                <h4>Learning Badges</h4>
+                <div class="badge-grid">
+                    <div class="badge-item earned">
+                        <div class="badge-icon"><i class="fas fa-brain"></i></div>
+                        <span>Quiz Starter</span>
+                    </div>
+                    <div class="badge-item earned">
+                        <div class="badge-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <span>Vitamin Expert</span>
+                    </div>
+                    <div class="badge-item">
+                        <div class="badge-icon locked"><i class="fas fa-lock"></i></div>
+                        <span>Macro Master</span>
+                    </div>
+                    <div class="badge-item">
+                        <div class="badge-icon locked"><i class="fas fa-lock"></i></div>
+                        <span>Nutrition PhD</span>
+                    </div>
+                </div>
+            </div>
+            <div class="achievement-category">
+                <h4>Social Achievements</h4>
+                <div class="badge-grid">
+                    <div class="badge-item earned">
+                        <div class="badge-icon"><i class="fas fa-users"></i></div>
+                        <span>Team Player</span>
+                    </div>
+                    <div class="badge-item earned">
+                        <div class="badge-icon"><i class="fas fa-share-alt"></i></div>
+                        <span>Sharer</span>
+                    </div>
+                    <div class="badge-item earned">
+                        <div class="badge-icon"><i class="fas fa-heart"></i></div>
+                        <span>Encourager</span>
+                    </div>
+                    <div class="badge-item">
+                        <div class="badge-icon locked"><i class="fas fa-lock"></i></div>
+                        <span>Top 3 Rank</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Screen -->
+    <div id="screen-profile" class="screen">
+        <div class="app-header">
+            <button class="back-btn" onclick="navigateTo('screen-dashboard')"><i class="fas fa-arrow-left"></i></button>
+            <h3>Profile</h3>
+            <button class="icon-btn"><i class="fas fa-cog"></i></button>
+        </div>
+        <div class="profile-content">
+            <div class="profile-header-card">
+                <div class="profile-avatar-large">AN</div>
+                <h2>Ali Nasser Sabry</h2>
+                <p class="profile-title">Level 8 - Nutrition Explorer</p>
+                <div class="profile-stats">
+                    <div class="stat">
+                        <strong>12</strong>
+                        <span>Day Streak</span>
+                    </div>
+                    <div class="stat">
+                        <strong>2,450</strong>
+                        <span>Total XP</span>
+                    </div>
+                    <div class="stat">
+                        <strong>8</strong>
+                        <span>Badges</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h4>Health Profile</h4>
+                <div class="profile-detail">
+                    <span>Goal</span><span>Lose Weight</span>
+                </div>
+                <div class="profile-detail">
+                    <span>Daily Calorie Target</span><span>2,100 kcal</span>
+                </div>
+                <div class="profile-detail">
+                    <span>Dietary Preference</span><span>Halal</span>
+                </div>
+                <div class="profile-detail">
+                    <span>Allergies</span><span>None</span>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h4>Weekly Progress</h4>
+                <div class="weekly-chart">
+                    <div class="chart-bar-container">
+                        <div class="chart-bar" style="height:60%"><span>Mon</span></div>
+                        <div class="chart-bar" style="height:85%"><span>Tue</span></div>
+                        <div class="chart-bar" style="height:70%"><span>Wed</span></div>
+                        <div class="chart-bar" style="height:90%"><span>Thu</span></div>
+                        <div class="chart-bar" style="height:75%"><span>Fri</span></div>
+                        <div class="chart-bar active" style="height:69%"><span>Sat</span></div>
+                        <div class="chart-bar empty" style="height:10%"><span>Sun</span></div>
+                    </div>
+                    <p class="chart-label">Calorie goal completion %</p>
+                </div>
+            </div>
+
+            <div class="profile-menu">
+                <button class="menu-item" onclick="navigateTo('screen-achievements')">
+                    <i class="fas fa-trophy"></i>
+                    <span>Achievements</span>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="menu-item">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="menu-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Privacy & Security</span>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="menu-item" onclick="navigateTo('screen-login')">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sign Out</span>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

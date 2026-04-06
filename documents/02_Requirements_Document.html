@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Requirements Document — NutriQuest</title>
+    <style>
+        @page { size: A4; margin: 2.5cm 2cm; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            font-size: 11.5pt; line-height: 1.6; color: #222;
+            max-width: 210mm; margin: 0 auto; padding: 40px 50px;
+        }
+        h1 { font-size: 26pt; color: #1B5E20; text-align: center; margin-bottom: 6px; }
+        h2 { font-size: 16pt; color: #2E7D32; margin-top: 30px; margin-bottom: 14px; padding-bottom: 6px; border-bottom: 2px solid #4CAF50; }
+        h3 { font-size: 13pt; color: #333; margin-top: 22px; margin-bottom: 10px; }
+        p { margin-bottom: 10px; text-align: justify; }
+        .cover { text-align: center; padding: 60px 0 40px; page-break-after: always; }
+        .cover h1 { font-size: 28pt; margin-bottom: 10px; }
+        .cover .sub { font-size: 13pt; color: #555; }
+        .cover .focus { font-size: 12pt; color: #2E7D32; font-weight: 600; margin: 20px 0; padding: 12px 24px; background: #E8F5E9; border-radius: 8px; display: inline-block; }
+        .team-table { margin: 30px auto 0; border-collapse: collapse; }
+        .team-table th, .team-table td { padding: 10px 24px; text-align: left; border: 1px solid #ddd; }
+        .team-table th { background: #2E7D32; color: white; }
+
+        table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 10.5pt; }
+        th, td { padding: 9px 12px; text-align: left; border: 1px solid #ddd; vertical-align: top; }
+        th { background: #E8F5E9; color: #1B5E20; font-weight: 700; }
+        tr:nth-child(even) { background: #FAFAFA; }
+
+        ul, ol { margin: 8px 0 14px 24px; }
+        li { margin-bottom: 4px; }
+        strong { color: #1B5E20; }
+        .section-break { page-break-before: always; }
+        .must { color: #C62828; font-weight: 700; }
+        .should { color: #E65100; font-weight: 700; }
+        .could { color: #1565C0; font-weight: 700; }
+        @media print { body { padding: 0; } }
+    </style>
+</head>
+<body>
+
+<div class="cover">
+    <p class="sub">CSE242 — Advanced Software Engineering | Spring 2026</p>
+    <br>
+    <h1>Requirements Document</h1>
+    <h1 style="font-size:20pt; color:#43A047; margin-top:8px;">NutriQuest</h1>
+    <p style="font-size:13pt; color:#666;">AI-Powered Gamified Nutrition &amp; Healthy Eating Platform</p>
+    <table class="team-table">
+        <tr><th>#</th><th>Name</th><th>ID</th></tr>
+        <tr><td>1</td><td>Ali Nasser Sabry</td><td>24P0248</td></tr>
+        <tr><td>2</td><td>Mohamed Shaaban</td><td>25P0400</td></tr>
+    </table>
+</div>
+
+<h2>1. Introduction</h2>
+<p>This document defines the functional and non-functional requirements for the NutriQuest platform. Requirements are categorized, prioritized (Must Have / Should Have / Could Have), and mapped to system features to ensure traceability throughout the development lifecycle.</p>
+
+<h2>2. Functional Requirements</h2>
+
+<h3>2.1 User Management</h3>
+<table>
+    <tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Description</th></tr>
+    <tr><td>FR-01</td><td>User Registration</td><td class="must">Must Have</td><td>The system shall allow users to create an account using email and password, providing personal details (name, date of birth, weight, height).</td></tr>
+    <tr><td>FR-02</td><td>User Authentication</td><td class="must">Must Have</td><td>The system shall authenticate users via email/password login with JWT-based session management.</td></tr>
+    <tr><td>FR-03</td><td>Profile Management</td><td class="must">Must Have</td><td>The system shall allow users to view and edit their profile information, including dietary goals, preferences, and allergies.</td></tr>
+    <tr><td>FR-04</td><td>Password Recovery</td><td class="should">Should Have</td><td>The system shall allow users to reset their password via email verification.</td></tr>
+    <tr><td>FR-05</td><td>Social Login</td><td class="could">Could Have</td><td>The system shall support login via Google and Apple ID for streamlined onboarding.</td></tr>
+</table>
+
+<h3>2.2 AI Meal Planning</h3>
+<table>
+    <tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Description</th></tr>
+    <tr><td>FR-06</td><td>Personalized Meal Plan Generation</td><td class="must">Must Have</td><td>The system shall generate daily meal plans based on the user's caloric target, dietary goals, preferences, and restrictions using an AI recommendation engine.</td></tr>
+    <tr><td>FR-07</td><td>Meal Plan Customization</td><td class="must">Must Have</td><td>The system shall allow users to swap individual meals within a generated plan while maintaining nutritional balance.</td></tr>
+    <tr><td>FR-08</td><td>Weekly Meal Plan View</td><td class="should">Should Have</td><td>The system shall display a 7-day meal plan overview with aggregate nutritional summaries.</td></tr>
+    <tr><td>FR-09</td><td>AI Meal Regeneration</td><td class="should">Should Have</td><td>The system shall allow users to regenerate meal suggestions on demand with a single action.</td></tr>
+    <tr><td>FR-10</td><td>Recipe Details</td><td class="should">Should Have</td><td>The system shall display detailed recipes (ingredients, steps, prep time) for each suggested meal.</td></tr>
+</table>
+
+<h3>2.3 Nutrition Tracking</h3>
+<table>
+    <tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Description</th></tr>
+    <tr><td>FR-11</td><td>Manual Food Logging</td><td class="must">Must Have</td><td>The system shall allow users to search and log food items from a comprehensive database, recording calorie and macronutrient intake.</td></tr>
+    <tr><td>FR-12</td><td>Quick-Add Foods</td><td class="must">Must Have</td><td>The system shall provide one-tap logging for common food items (water, coffee, banana, egg, rice, chicken).</td></tr>
+    <tr><td>FR-13</td><td>Daily Nutrition Summary</td><td class="must">Must Have</td><td>The system shall display a real-time summary of daily calorie intake, macronutrient breakdown, and progress toward targets.</td></tr>
+    <tr><td>FR-14</td><td>Barcode Scanning</td><td class="should">Should Have</td><td>The system shall allow users to scan food product barcodes to auto-populate nutritional information.</td></tr>
+    <tr><td>FR-15</td><td>Meal History</td><td class="should">Should Have</td><td>The system shall maintain a chronological log of all tracked meals accessible for at least 90 days.</td></tr>
+    <tr><td>FR-16</td><td>AI Nutritional Gap Analysis</td><td class="must">Must Have</td><td>The system shall analyze daily intake and identify micronutrient deficiencies, providing specific food recommendations.</td></tr>
+</table>
+
+<h3 class="section-break">2.4 Gamification System</h3>
+<table>
+    <tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Description</th></tr>
+    <tr><td>FR-17</td><td>Quest System</td><td class="must">Must Have</td><td>The system shall offer daily, weekly, and special quests with defined objectives, progress tracking, and XP rewards.</td></tr>
+    <tr><td>FR-18</td><td>Experience Points (XP)</td><td class="must">Must Have</td><td>The system shall award XP for completing quests, logging meals, and taking quizzes. XP accumulates to determine user level.</td></tr>
+    <tr><td>FR-19</td><td>Leveling System</td><td class="must">Must Have</td><td>The system shall implement a leveling system where users progress through named tiers based on cumulative XP.</td></tr>
+    <tr><td>FR-20</td><td>Achievement Badges</td><td class="must">Must Have</td><td>The system shall award visual badges for milestone achievements (e.g., "First Meal Logged," "7-Day Streak").</td></tr>
+    <tr><td>FR-21</td><td>Streak Tracking</td><td class="must">Must Have</td><td>The system shall track consecutive days of meal logging and display the current streak prominently.</td></tr>
+    <tr><td>FR-22</td><td>Leaderboard</td><td class="should">Should Have</td><td>The system shall display weekly, monthly, and all-time leaderboards ranking users by XP.</td></tr>
+</table>
+
+<h3>2.5 Education &amp; Quizzes</h3>
+<table>
+    <tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Description</th></tr>
+    <tr><td>FR-23</td><td>Nutrition Quizzes</td><td class="must">Must Have</td><td>The system shall offer interactive multiple-choice quizzes on nutrition topics with immediate feedback and explanations.</td></tr>
+    <tr><td>FR-24</td><td>Quiz Progress Tracking</td><td class="should">Should Have</td><td>The system shall track quiz scores and display cumulative learning progress.</td></tr>
+    <tr><td>FR-25</td><td>AI-Curated Tips</td><td class="should">Should Have</td><td>The system shall display contextual nutrition tips based on the user's recent intake patterns.</td></tr>
+</table>
+
+<h3>2.6 Social &amp; Engagement</h3>
+<table>
+    <tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Description</th></tr>
+    <tr><td>FR-26</td><td>Friend System</td><td class="could">Could Have</td><td>The system shall allow users to add friends via email or username to compete on leaderboards.</td></tr>
+    <tr><td>FR-27</td><td>Achievement Sharing</td><td class="could">Could Have</td><td>The system shall allow users to share achievements and badges to social media platforms.</td></tr>
+    <tr><td>FR-28</td><td>Push Notifications</td><td class="should">Should Have</td><td>The system shall send timely reminders for meal logging, quest deadlines, and streak maintenance.</td></tr>
+</table>
+
+<h3>2.7 Analytics &amp; Reporting</h3>
+<table>
+    <tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Description</th></tr>
+    <tr><td>FR-29</td><td>Weekly Progress Report</td><td class="should">Should Have</td><td>The system shall generate a weekly summary showing calorie trends, macro adherence, quests completed, and XP earned.</td></tr>
+    <tr><td>FR-30</td><td>Visual Progress Charts</td><td class="must">Must Have</td><td>The system shall display visual charts representing daily and weekly nutritional data.</td></tr>
+</table>
+
+<h2 class="section-break">3. Non-Functional Requirements</h2>
+
+<h3>3.1 Performance</h3>
+<table>
+    <tr><th>ID</th><th>Requirement</th><th>Description</th></tr>
+    <tr><td>NFR-01</td><td>Response Time</td><td>The system shall respond to all user interactions within 2 seconds under normal load conditions.</td></tr>
+    <tr><td>NFR-02</td><td>AI Processing Time</td><td>The AI meal plan generation shall complete within 5 seconds for a daily plan.</td></tr>
+    <tr><td>NFR-03</td><td>Concurrent Users</td><td>The system shall support at least 10,000 concurrent users without performance degradation.</td></tr>
+    <tr><td>NFR-04</td><td>Database Query Time</td><td>Database queries shall execute within 500 milliseconds for 95% of requests.</td></tr>
+</table>
+
+<h3>3.2 Reliability &amp; Availability</h3>
+<table>
+    <tr><th>ID</th><th>Requirement</th><th>Description</th></tr>
+    <tr><td>NFR-05</td><td>Uptime</td><td>The system shall maintain 99.9% uptime availability (maximum 8.76 hours downtime per year).</td></tr>
+    <tr><td>NFR-06</td><td>Data Backup</td><td>The system shall perform automated daily backups with point-in-time recovery capability for up to 30 days.</td></tr>
+    <tr><td>NFR-07</td><td>Fault Tolerance</td><td>The system shall gracefully handle component failures, displaying user-friendly error messages and preserving unsaved data.</td></tr>
+</table>
+
+<h3>3.3 Security</h3>
+<table>
+    <tr><th>ID</th><th>Requirement</th><th>Description</th></tr>
+    <tr><td>NFR-08</td><td>Data Encryption</td><td>All user data shall be encrypted at rest (AES-256) and in transit (TLS 1.3).</td></tr>
+    <tr><td>NFR-09</td><td>Authentication Security</td><td>Passwords shall be hashed using bcrypt with a minimum cost factor of 12.</td></tr>
+    <tr><td>NFR-10</td><td>GDPR Compliance</td><td>The system shall comply with GDPR regulations, providing data export and deletion capabilities upon user request.</td></tr>
+    <tr><td>NFR-11</td><td>Session Management</td><td>User sessions shall expire after 30 minutes of inactivity and support secure logout.</td></tr>
+    <tr><td>NFR-12</td><td>Input Validation</td><td>All user inputs shall be validated and sanitized to prevent SQL injection, XSS, and other injection attacks.</td></tr>
+</table>
+
+<h3>3.4 Usability</h3>
+<table>
+    <tr><th>ID</th><th>Requirement</th><th>Description</th></tr>
+    <tr><td>NFR-13</td><td>Accessibility</td><td>The UI shall comply with WCAG 2.1 Level AA accessibility standards.</td></tr>
+    <tr><td>NFR-14</td><td>Responsive Design</td><td>The application shall render correctly on screens ranging from 320px to 2560px width.</td></tr>
+    <tr><td>NFR-15</td><td>Onboarding</td><td>New users shall be able to complete registration and profile setup in under 3 minutes.</td></tr>
+    <tr><td>NFR-16</td><td>Learnability</td><td>First-time users shall be able to log a meal without external guidance within 60 seconds.</td></tr>
+</table>
+
+<h3>3.5 Scalability &amp; Maintainability</h3>
+<table>
+    <tr><th>ID</th><th>Requirement</th><th>Description</th></tr>
+    <tr><td>NFR-17</td><td>Horizontal Scalability</td><td>The system architecture shall support horizontal scaling via Docker and Kubernetes.</td></tr>
+    <tr><td>NFR-18</td><td>Modular Architecture</td><td>The system shall follow a microservices architecture for independent deployment of modules.</td></tr>
+    <tr><td>NFR-19</td><td>API Versioning</td><td>The REST API shall support versioning (e.g., /api/v1/) for backward compatibility.</td></tr>
+    <tr><td>NFR-20</td><td>Code Quality</td><td>The codebase shall maintain a minimum of 80% unit test coverage for core business logic.</td></tr>
+</table>
+
+<h3>3.6 Compatibility</h3>
+<table>
+    <tr><th>ID</th><th>Requirement</th><th>Description</th></tr>
+    <tr><td>NFR-21</td><td>Cross-Platform</td><td>The application shall be available on iOS (14+), Android (10+), and modern web browsers.</td></tr>
+    <tr><td>NFR-22</td><td>Offline Mode</td><td>The system shall cache the current day's meal plan and allow offline food logging, syncing when connectivity is restored.</td></tr>
+</table>
+
+<h2 class="section-break">4. Requirements Traceability Matrix</h2>
+<table>
+    <tr><th>Feature</th><th>Functional Requirements</th><th>Non-Functional Requirements</th></tr>
+    <tr><td>User Management</td><td>FR-01 to FR-05</td><td>NFR-08, NFR-09, NFR-10, NFR-11</td></tr>
+    <tr><td>AI Meal Planning</td><td>FR-06 to FR-10</td><td>NFR-01, NFR-02, NFR-17, NFR-18</td></tr>
+    <tr><td>Nutrition Tracking</td><td>FR-11 to FR-16</td><td>NFR-01, NFR-04, NFR-12, NFR-22</td></tr>
+    <tr><td>Gamification</td><td>FR-17 to FR-22</td><td>NFR-01, NFR-03, NFR-05</td></tr>
+    <tr><td>Education</td><td>FR-23 to FR-25</td><td>NFR-13, NFR-16</td></tr>
+    <tr><td>Social</td><td>FR-26 to FR-28</td><td>NFR-03, NFR-05, NFR-08</td></tr>
+    <tr><td>Analytics</td><td>FR-29 to FR-30</td><td>NFR-01, NFR-04, NFR-14</td></tr>
+</table>
+
+</body>
+</html>

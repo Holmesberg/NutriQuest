@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Project Proposal — NutriQuest</title>
+    <style>
+        @page { size: A4; margin: 2.5cm 2cm; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            font-size: 12pt; line-height: 1.65; color: #222;
+            max-width: 210mm; margin: 0 auto; padding: 40px 50px;
+        }
+        h1 { font-size: 26pt; color: #1B5E20; margin-bottom: 6px; text-align: center; }
+        h2 { font-size: 16pt; color: #2E7D32; margin-top: 32px; margin-bottom: 14px; padding-bottom: 6px; border-bottom: 2px solid #4CAF50; }
+        h3 { font-size: 13pt; color: #333; margin-top: 20px; margin-bottom: 10px; }
+        p { margin-bottom: 12px; text-align: justify; }
+        .cover { text-align: center; padding: 60px 0 40px; page-break-after: always; }
+        .cover h1 { font-size: 30pt; margin-bottom: 10px; }
+        .cover .course { font-size: 14pt; color: #555; margin-bottom: 4px; }
+        .cover .term { font-size: 13pt; color: #777; margin-bottom: 30px; }
+        .cover .focus { font-size: 12pt; color: #2E7D32; font-weight: 600; margin: 20px 0; padding: 12px 24px; background: #E8F5E9; border-radius: 8px; display: inline-block; }
+        .team-table { margin: 30px auto 0; border-collapse: collapse; }
+        .team-table th, .team-table td { padding: 10px 24px; text-align: left; border: 1px solid #ddd; }
+        .team-table th { background: #2E7D32; color: white; }
+
+        table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 11pt; }
+        th, td { padding: 10px 14px; text-align: left; border: 1px solid #ddd; }
+        th { background: #E8F5E9; color: #1B5E20; font-weight: 700; }
+        tr:nth-child(even) { background: #FAFAFA; }
+
+        ul, ol { margin: 10px 0 16px 24px; }
+        li { margin-bottom: 6px; }
+        strong { color: #1B5E20; }
+
+        .section-break { page-break-before: always; }
+
+        @media print {
+            body { padding: 0; }
+            .section-break { page-break-before: always; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cover">
+    <p class="course">CSE242 — Advanced Software Engineering</p>
+    <p class="term">Term Project — Spring 2026</p>
+    <br>
+    <h1>Project Proposal</h1>
+    <h1 style="font-size:22pt; color:#43A047; margin-top:8px;">NutriQuest</h1>
+    <p style="font-size:14pt; color:#666; margin-top:6px;">AI-Powered Gamified Nutrition &amp; Healthy Eating Platform</p>
+    <div class="focus">Focus Area: Gamification of Nutrition &amp; Healthy Eating</div>
+    <table class="team-table">
+        <tr><th>#</th><th>Name</th><th>ID</th></tr>
+        <tr><td>1</td><td>Ali Nasser Sabry</td><td>24P0248</td></tr>
+        <tr><td>2</td><td>Mohamed Shaaban</td><td>25P0400</td></tr>
+    </table>
+</div>
+
+<h2>1. Executive Summary</h2>
+<p>NutriQuest is an AI-driven, gamified mobile/web application designed to transform healthy eating from a chore into an engaging, rewarding experience. By combining artificial intelligence with game mechanics, NutriQuest addresses the growing challenge of poor dietary habits and nutrition illiteracy that contribute to chronic diseases such as obesity, diabetes, and cardiovascular conditions.</p>
+<p>The platform leverages AI to deliver personalized meal plans, real-time nutrition tracking, and adaptive educational content, while gamification elements — including quests, achievements, leaderboards, and experience points — sustain long-term user engagement and behavioral change.</p>
+
+<h2>2. Problem Statement</h2>
+<p>According to the World Health Organization (WHO), unhealthy diets are a leading risk factor for global disease burden. Key challenges include:</p>
+<ul>
+    <li><strong>Lack of Nutrition Knowledge:</strong> Many individuals do not understand macronutrient and micronutrient requirements, leading to imbalanced diets.</li>
+    <li><strong>Low Engagement with Health Apps:</strong> Traditional calorie-tracking apps suffer from high abandonment rates (over 70% within the first month) due to monotonous interfaces.</li>
+    <li><strong>One-Size-Fits-All Advice:</strong> Generic dietary guidelines fail to account for individual health goals, allergies, cultural preferences, and medical conditions.</li>
+    <li><strong>Behavioral Change Difficulty:</strong> Changing eating habits requires sustained motivation, which is difficult without external reinforcement mechanisms.</li>
+</ul>
+
+<h2>3. Proposed Solution</h2>
+
+<h3>Pillar 1: AI-Powered Personalization</h3>
+<ul>
+    <li><strong>Adaptive Meal Planning:</strong> An AI engine generates daily and weekly meal plans tailored to the user's health goals (weight loss, muscle gain, general wellness), dietary restrictions (halal, vegetarian, gluten-free), allergies, and caloric targets.</li>
+    <li><strong>Smart Nutrition Insights:</strong> Real-time AI analysis identifies nutritional gaps (e.g., "You're low on Vitamin C and Iron today") and suggests corrective foods.</li>
+    <li><strong>Progressive Learning:</strong> The AI adapts recommendations based on user behavior over time, improving accuracy.</li>
+</ul>
+
+<h3>Pillar 2: Gamification for Sustained Engagement</h3>
+<ul>
+    <li><strong>Quest System:</strong> Daily, weekly, and special challenges (e.g., "Eat 3 different fruits today," "Stay under 25g of added sugar") reward users with Experience Points (XP).</li>
+    <li><strong>Leveling &amp; Achievements:</strong> Users progress through levels (Food Apprentice → Nutrition Explorer → Health Champion) and unlock badges for milestones.</li>
+    <li><strong>Leaderboards:</strong> Social competition among friends and global rankings motivate consistent engagement.</li>
+    <li><strong>Streak Rewards:</strong> Consecutive-day logging streaks multiply XP gains, incentivizing daily use.</li>
+</ul>
+
+<h3>Pillar 3: Interactive Education</h3>
+<ul>
+    <li><strong>Nutrition Quizzes:</strong> AI-curated quizzes on vitamins, macronutrients, food groups, and dietary science, integrated into the quest system.</li>
+    <li><strong>Educational Tips &amp; Facts:</strong> Contextual micro-learning delivered at relevant moments.</li>
+</ul>
+
+<h2 class="section-break">4. Target Audience</h2>
+<table>
+    <tr><th>Segment</th><th>Description</th></tr>
+    <tr><td>Health-Conscious Adults</td><td>Individuals aged 18–45 seeking to improve eating habits</td></tr>
+    <tr><td>Chronic Condition Patients</td><td>People with diabetes, hypertension, or obesity who need dietary management</td></tr>
+    <tr><td>Fitness Enthusiasts</td><td>Athletes and gym-goers tracking macros for performance goals</td></tr>
+    <tr><td>Students &amp; Young Adults</td><td>University students with limited nutrition knowledge and budget constraints</td></tr>
+    <tr><td>Healthcare Providers</td><td>Dietitians and nutritionists who can recommend the app to patients</td></tr>
+</table>
+
+<h2>5. Innovation &amp; Value Proposition</h2>
+<h3>Innovation</h3>
+<ol>
+    <li><strong>AI + Gamification Synergy:</strong> Unlike standalone calorie counters or fitness games, NutriQuest uniquely merges AI-driven personalization with proven gamification psychology to create a compounding engagement loop.</li>
+    <li><strong>Adaptive Quest Difficulty:</strong> The AI calibrates quest difficulty based on user progress — beginners receive achievable goals, while advanced users face harder challenges, maintaining the "flow state."</li>
+    <li><strong>Contextual Education:</strong> Rather than static articles, NutriQuest delivers nutrition education at the exact moment of relevance, increasing knowledge retention.</li>
+</ol>
+
+<h3>Value Proposition</h3>
+<ul>
+    <li><strong>For Users:</strong> A fun, personalized, and rewarding path to healthier eating — no expensive dietitian required.</li>
+    <li><strong>For Healthcare Systems:</strong> Reduced chronic disease burden through preventive nutrition education at scale.</li>
+    <li><strong>For Society:</strong> Improved public health literacy and reduced healthcare costs associated with diet-related diseases.</li>
+</ul>
+
+<h2>6. Key Features Summary</h2>
+<table>
+    <tr><th>Feature</th><th>Description</th><th>AI Component</th></tr>
+    <tr><td>Smart Meal Planner</td><td>Personalized daily/weekly meal suggestions</td><td>ML-based recommendation engine</td></tr>
+    <tr><td>Nutrition Tracker</td><td>Log meals, track calories/macros/micros</td><td>NLP for food recognition</td></tr>
+    <tr><td>Quest System</td><td>Daily/weekly/special challenges</td><td>Adaptive difficulty algorithm</td></tr>
+    <tr><td>Achievement Badges</td><td>Unlock rewards for milestones</td><td>Milestone detection engine</td></tr>
+    <tr><td>Leaderboard</td><td>Social ranking among peers</td><td>Score aggregation system</td></tr>
+    <tr><td>Nutrition Quizzes</td><td>Interactive knowledge tests</td><td>AI-curated question bank</td></tr>
+    <tr><td>Progress Dashboard</td><td>Visual analytics of nutrition journey</td><td>Trend analysis engine</td></tr>
+    <tr><td>Food Database</td><td>Comprehensive searchable food catalog</td><td>Barcode scanning + AI lookup</td></tr>
+</table>
+
+<h2 class="section-break">7. Technical Architecture Overview</h2>
+<table>
+    <tr><th>Layer</th><th>Technology</th></tr>
+    <tr><td>Frontend (Mobile)</td><td>React Native (cross-platform iOS/Android)</td></tr>
+    <tr><td>Frontend (Web)</td><td>React.js</td></tr>
+    <tr><td>Backend</td><td>Node.js with Express.js, RESTful API</td></tr>
+    <tr><td>AI/ML Engine</td><td>Python (TensorFlow/scikit-learn)</td></tr>
+    <tr><td>Database</td><td>PostgreSQL + Redis (caching)</td></tr>
+    <tr><td>Cloud</td><td>AWS (EC2, S3, Lambda)</td></tr>
+    <tr><td>Authentication</td><td>OAuth 2.0 + JWT tokens</td></tr>
+    <tr><td>External Data</td><td>USDA FoodData Central, Edamam API</td></tr>
+</table>
+
+<h2>8. Project Scope &amp; Feasibility</h2>
+<h3>In Scope</h3>
+<ul>
+    <li>User registration, profiling, and authentication</li>
+    <li>AI-powered meal plan generation and nutrition tracking</li>
+    <li>Gamification system (quests, XP, levels, badges, leaderboard)</li>
+    <li>Interactive nutrition quizzes</li>
+    <li>Prototype GUI demonstrating all core features</li>
+</ul>
+
+<h3>Out of Scope (Future Work)</h3>
+<ul>
+    <li>Wearable device integration (Apple Watch, Fitbit)</li>
+    <li>Grocery delivery integration</li>
+    <li>Telemedicine features with registered dietitians</li>
+    <li>Multi-language support beyond English</li>
+</ul>
+
+<h3>Feasibility Assessment</h3>
+<ul>
+    <li><strong>Technical Feasibility:</strong> All proposed technologies are mature, well-documented, and widely adopted. Open-source nutrition databases (USDA) provide reliable food data.</li>
+    <li><strong>Economic Feasibility:</strong> Freemium model with premium subscriptions ($4.99/month) for advanced AI features. Estimated breakeven at 5,000 premium subscribers.</li>
+    <li><strong>Operational Feasibility:</strong> Self-service application with minimal support overhead. AI automation reduces manual content curation.</li>
+</ul>
+
+<h2>9. Expected Impact</h2>
+<ul>
+    <li><strong>Short-term:</strong> Improved daily nutrition awareness and healthier food choices among users.</li>
+    <li><strong>Medium-term:</strong> Measurable reduction in caloric overconsumption and nutritional deficiencies among active users.</li>
+    <li><strong>Long-term:</strong> Contribution to reduced prevalence of diet-related chronic diseases and lower healthcare costs.</li>
+</ul>
+
+<h2>10. Individual Participation</h2>
+<table>
+    <tr><th>Team Member</th><th>Responsibilities</th></tr>
+    <tr><td>Ali Nasser Sabry (24P0248)</td><td>Requirements document (functional &amp; non-functional requirements), COCOMO cost estimation (Basic COCOMO, organic mode), UML Use Case Diagram (draw.io), final report (assembling all deliverables into one document)</td></tr>
+    <tr><td>Mohamed Shaaban (25P0400)</td><td>Project proposal document (objectives, target audience, innovation, value proposition), user stories document (all stories with acceptance criteria), UML Class Diagram (draw.io / PlantUML), prototype GUI (Lovable), PowerPoint presentation (10 slides, 10 min)</td></tr>
+</table>
+
+</body>
+</html>

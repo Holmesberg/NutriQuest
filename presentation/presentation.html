@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriQuest — Project Presentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: white; overflow: hidden; }
+
+        .slide {
+            display: none; width: 100vw; height: 100vh;
+            padding: 60px 80px; position: relative;
+            flex-direction: column; justify-content: center;
+        }
+        .slide.active { display: flex; }
+
+        /* Backgrounds */
+        .bg-gradient { background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 50%, #43A047 100%); }
+        .bg-dark { background: #111; }
+        .bg-white { background: #f8f9fa; color: #1a1a2e; }
+        .bg-accent { background: linear-gradient(135deg, #FF6B35, #FF9800); }
+
+        h1 { font-size: 56px; font-weight: 800; line-height: 1.15; margin-bottom: 20px; }
+        h2 { font-size: 42px; font-weight: 700; margin-bottom: 30px; }
+        h3 { font-size: 28px; font-weight: 700; margin-bottom: 16px; }
+        p { font-size: 22px; line-height: 1.6; opacity: 0.9; }
+        .subtitle { font-size: 24px; opacity: 0.8; font-weight: 300; }
+        .small { font-size: 16px; opacity: 0.6; }
+
+        .slide-number {
+            position: absolute; bottom: 30px; right: 40px;
+            font-size: 14px; opacity: 0.4; font-weight: 600;
+        }
+
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; }
+
+        .card {
+            background: rgba(255,255,255,0.1); border-radius: 16px;
+            padding: 30px; backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .bg-white .card { background: white; border: 1px solid #e5e7eb; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+
+        .stat-number { font-size: 48px; font-weight: 800; color: #4CAF50; }
+        .bg-gradient .stat-number { color: white; }
+
+        ul { list-style: none; padding: 0; }
+        ul li {
+            font-size: 22px; padding: 12px 0; display: flex;
+            align-items: flex-start; gap: 14px; line-height: 1.5;
+        }
+        ul li::before {
+            content: "→"; color: #4CAF50; font-weight: 700;
+            flex-shrink: 0; margin-top: 2px;
+        }
+        .bg-gradient ul li::before { color: #FFD700; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 18px; }
+        th { text-align: left; padding: 14px 16px; font-weight: 700; border-bottom: 2px solid rgba(255,255,255,0.2); }
+        td { padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .bg-white th { border-bottom-color: #e5e7eb; }
+        .bg-white td { border-bottom-color: #f0f0f0; }
+
+        .tag {
+            display: inline-block; padding: 6px 16px; border-radius: 20px;
+            font-size: 14px; font-weight: 600; margin: 4px;
+        }
+        .tag-green { background: #E8F5E9; color: #2E7D32; }
+        .tag-orange { background: #FFF3E0; color: #E65100; }
+        .tag-blue { background: #E3F2FD; color: #1565C0; }
+        .tag-purple { background: #EDE7F6; color: #5E35B1; }
+
+        .pillar-card { text-align: center; padding: 40px 24px; }
+        .pillar-icon { font-size: 48px; margin-bottom: 16px; }
+        .pillar-card h3 { font-size: 22px; }
+        .pillar-card p { font-size: 16px; }
+
+        .logo-text { font-size: 18px; opacity: 0.7; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+
+        .controls {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 12px; z-index: 100;
+        }
+        .controls button {
+            padding: 10px 24px; border: none; border-radius: 8px;
+            background: rgba(255,255,255,0.15); color: white;
+            font-size: 14px; font-weight: 600; cursor: pointer;
+            backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);
+            transition: background 0.2s;
+        }
+        .controls button:hover { background: rgba(255,255,255,0.3); }
+
+        .highlight { color: #FFD700; }
+        .bg-white .highlight { color: #2E7D32; }
+
+        @media print {
+            .slide { display: flex !important; page-break-after: always; height: 100vh; }
+            .controls { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Title -->
+<div class="slide bg-gradient active">
+    <div class="logo-text">CSE242 — Advanced Software Engineering</div>
+    <h1>NutriQuest</h1>
+    <p class="subtitle" style="font-size:28px; opacity:1;">AI-Powered Gamified Nutrition & Healthy Eating Platform</p>
+    <br>
+    <p style="font-size:18px; margin-top:40px;">
+        Ali Nasser Sabry — 24P0248<br>
+        Mohamed Shaaban — 25P0400
+    </p>
+    <p class="small" style="margin-top:20px;">Spring 2026</p>
+    <div class="slide-number">1</div>
+</div>
+
+<!-- Slide 2: Problem -->
+<div class="slide bg-dark">
+    <h2>The Problem</h2>
+    <div class="two-col">
+        <div>
+            <ul>
+                <li>Unhealthy diets are a <span class="highlight">leading risk factor</span> for global disease burden (WHO)</li>
+                <li><span class="highlight">70%+ abandonment rate</span> in traditional health apps within 30 days</li>
+                <li>Generic dietary advice fails to account for <span class="highlight">individual needs</span></li>
+                <li>Sustained behavioral change requires <span class="highlight">external motivation</span></li>
+            </ul>
+        </div>
+        <div class="three-col" style="grid-template-columns: 1fr;">
+            <div class="card" style="text-align:center;">
+                <div class="stat-number">2.8B</div>
+                <p style="font-size:16px;">Adults overweight or obese globally</p>
+            </div>
+            <div class="card" style="text-align:center;">
+                <div class="stat-number">70%</div>
+                <p style="font-size:16px;">Health app abandonment in first month</p>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">2</div>
+</div>
+
+<!-- Slide 3: Solution -->
+<div class="slide bg-white">
+    <h2>Our Solution: Three Pillars</h2>
+    <div class="three-col">
+        <div class="card pillar-card">
+            <div class="pillar-icon">🤖</div>
+            <h3>AI Personalization</h3>
+            <p>Adaptive meal plans, nutritional gap analysis, smart food recommendations tailored to each user</p>
+        </div>
+        <div class="card pillar-card">
+            <div class="pillar-icon">🎮</div>
+            <h3>Gamification</h3>
+            <p>Quests, XP, levels, streaks, achievements, and leaderboards for sustained engagement</p>
+        </div>
+        <div class="card pillar-card">
+            <div class="pillar-icon">📚</div>
+            <h3>Education</h3>
+            <p>Interactive quizzes, contextual micro-learning, and AI-curated nutrition tips</p>
+        </div>
+    </div>
+    <div class="slide-number">3</div>
+</div>
+
+<!-- Slide 4: Key Features -->
+<div class="slide bg-dark">
+    <h2>Key Features</h2>
+    <div class="two-col">
+        <div>
+            <ul>
+                <li><strong>Smart Meal Planner</strong> — AI-generated daily plans with macro breakdown</li>
+                <li><strong>Nutrition Tracker</strong> — Search, log, and visualize daily intake</li>
+                <li><strong>Quest System</strong> — Daily/weekly/special challenges with XP</li>
+                <li><strong>Achievement Badges</strong> — Milestone rewards (streaks, quizzes, goals)</li>
+            </ul>
+        </div>
+        <div>
+            <ul>
+                <li><strong>Leaderboard</strong> — Social ranking and friendly competition</li>
+                <li><strong>Nutrition Quizzes</strong> — Interactive learning with instant feedback</li>
+                <li><strong>AI Insights</strong> — Real-time nutritional gap detection</li>
+                <li><strong>Progress Dashboard</strong> — Visual analytics and weekly trends</li>
+            </ul>
+        </div>
+    </div>
+    <div class="slide-number">4</div>
+</div>
+
+<!-- Slide 5: Requirements -->
+<div class="slide bg-gradient">
+    <h2>Requirements Engineering</h2>
+    <div class="two-col">
+        <div>
+            <h3 style="color:#FFD700;">Functional (30 total)</h3>
+            <table>
+                <tr><td>User Management</td><td>5 requirements</td></tr>
+                <tr><td>AI Meal Planning</td><td>5 requirements</td></tr>
+                <tr><td>Nutrition Tracking</td><td>6 requirements</td></tr>
+                <tr><td>Gamification</td><td>6 requirements</td></tr>
+                <tr><td>Education & Quizzes</td><td>3 requirements</td></tr>
+                <tr><td>Social & Engagement</td><td>3 requirements</td></tr>
+                <tr><td>Analytics</td><td>2 requirements</td></tr>
+            </table>
+        </div>
+        <div>
+            <h3 style="color:#FFD700;">Non-Functional (22 total)</h3>
+            <table>
+                <tr><td>Performance</td><td>&lt;2s response time</td></tr>
+                <tr><td>Reliability</td><td>99.9% uptime</td></tr>
+                <tr><td>Security</td><td>AES-256, bcrypt, GDPR</td></tr>
+                <tr><td>Usability</td><td>WCAG 2.1 AA</td></tr>
+                <tr><td>Scalability</td><td>Docker/K8s, microservices</td></tr>
+                <tr><td>Compatibility</td><td>iOS, Android, Web</td></tr>
+            </table>
+        </div>
+    </div>
+    <div class="slide-number">5</div>
+</div>
+
+<!-- Slide 6: User Stories -->
+<div class="slide bg-white">
+    <h2>User Stories</h2>
+    <p style="margin-bottom:24px;"><strong>15 user stories</strong> across 3 roles | <strong>73 story points</strong> total</p>
+    <div class="two-col">
+        <div>
+            <h3>Sample: View AI Meal Plan</h3>
+            <p style="font-size:18px; font-style:italic; margin-bottom:16px;">"As a user, I want to view my AI-generated daily meal plan, so that I know what to eat to meet my nutritional goals."</p>
+            <p style="font-size:16px;"><strong>Acceptance Criteria:</strong></p>
+            <ul style="font-size:16px;">
+                <li style="font-size:16px;">Displays 4 meals with name, calories, macros</li>
+                <li style="font-size:16px;">Daily total within ±5% of caloric target</li>
+                <li style="font-size:16px;">Respects dietary preferences (no meat for vegetarians)</li>
+                <li style="font-size:16px;">Regeneration completes within 5 seconds</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Epics</h3>
+            <table>
+                <tr><th>Epic</th><th>Stories</th></tr>
+                <tr><td>Onboarding & Auth</td><td>US-01, 02, 03</td></tr>
+                <tr><td>AI Meal Planning</td><td>US-04, 11</td></tr>
+                <tr><td>Nutrition Tracking</td><td>US-05, 06, 14</td></tr>
+                <tr><td>Gamification</td><td>US-07, 08, 09, 12</td></tr>
+                <tr><td>Education</td><td>US-10, 15</td></tr>
+                <tr><td>Analytics</td><td>US-13</td></tr>
+            </table>
+        </div>
+    </div>
+    <div class="slide-number">6</div>
+</div>
+
+<!-- Slide 7: UML Design -->
+<div class="slide bg-dark">
+    <h2>UML Design Models</h2>
+    <div class="two-col">
+        <div>
+            <h3>Use Case Diagram</h3>
+            <div class="card">
+                <p style="font-size:16px; margin-bottom:12px;"><strong>5 Actors:</strong> Guest, User, Admin, AI Engine, Nutrition API</p>
+                <p style="font-size:16px; margin-bottom:12px;"><strong>12 Use Cases</strong> including:</p>
+                <ul style="font-size:15px;">
+                    <li style="font-size:15px;">Register, Login, Set Preferences</li>
+                    <li style="font-size:15px;">View Meal Plan (includes: Generate Plan)</li>
+                    <li style="font-size:15px;">Log Food (includes: Search Database)</li>
+                    <li style="font-size:15px;">Complete Quest (includes: Award XP → Update Level)</li>
+                    <li style="font-size:15px;">Take Quiz, View Leaderboard</li>
+                </ul>
+            </div>
+        </div>
+        <div>
+            <h3>Class Diagram</h3>
+            <div class="card">
+                <p style="font-size:16px; margin-bottom:12px;"><strong>18 Classes + 4 Enums:</strong></p>
+                <div>
+                    <span class="tag tag-green">User</span>
+                    <span class="tag tag-green">UserProfile</span>
+                    <span class="tag tag-green">MealPlan</span>
+                    <span class="tag tag-green">Meal</span>
+                    <span class="tag tag-blue">FoodItem</span>
+                    <span class="tag tag-blue">NutritionLog</span>
+                    <span class="tag tag-blue">LogEntry</span>
+                    <span class="tag tag-orange">Quest</span>
+                    <span class="tag tag-orange">UserQuest</span>
+                    <span class="tag tag-orange">Achievement</span>
+                    <span class="tag tag-orange">XPTransaction</span>
+                    <span class="tag tag-orange">Streak</span>
+                    <span class="tag tag-purple">Quiz</span>
+                    <span class="tag tag-purple">QuizQuestion</span>
+                    <span class="tag tag-purple">QuizAttempt</span>
+                    <span class="tag tag-purple">AIInsight</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">7</div>
+</div>
+
+<!-- Slide 8: Prototype GUI -->
+<div class="slide bg-white">
+    <h2>Prototype GUI</h2>
+    <p style="margin-bottom:24px;">10 interactive screens built with HTML5/CSS3/JavaScript</p>
+    <div class="three-col" style="grid-template-columns: repeat(5, 1fr); gap: 16px;">
+        <div class="card" style="text-align:center; padding:20px;">
+            <div style="font-size:32px;">🔐</div>
+            <p style="font-size:14px; margin-top:8px;">Login</p>
+        </div>
+        <div class="card" style="text-align:center; padding:20px;">
+            <div style="font-size:32px;">📝</div>
+            <p style="font-size:14px; margin-top:8px;">Register</p>
+        </div>
+        <div class="card" style="text-align:center; padding:20px;">
+            <div style="font-size:32px;">📊</div>
+            <p style="font-size:14px; margin-top:8px;">Dashboard</p>
+        </div>
+        <div class="card" style="text-align:center; padding:20px;">
+            <div style="font-size:32px;">🍽️</div>
+            <p style="font-size:14px; margin-top:8px;">Meal Plan</p>
+        </div>
+        <div class="card" style="text-align:center; padding:20px;">
+            <div style="font-size:32px;">📋</div>
+            <p style="font-size:14px; margin-top:8px;">Tracker</p>
+        </div>
+        <div class="card" style="text-align:center; padding:20px;">
+            <div style="font-size:32px;">🏆</div>
+            <p style="font-size:14px; margin-top:8px;">Quests</p>
+        </div>
+        <div class="card" style="text-align:center; padding:20px;">
+            <div style="font-size:32px;">🧠</div>
+            <p style="font-size:14px; margin-top:8px;">Quiz</p>
+        </div>
+        <div class="card" style="text-align:center; padding:20px;">
+            <div style="font-size:32px;">🥇</div>
+            <p style="font-size:14px; margin-top:8px;">Leaderboard</p>
+        </div>
+        <div class="card" style="text-align:center; padding:20px;">
+            <div style="font-size:32px;">🏅</div>
+            <p style="font-size:14px; margin-top:8px;">Achievements</p>
+        </div>
+        <div class="card" style="text-align:center; padding:20px;">
+            <div style="font-size:32px;">👤</div>
+            <p style="font-size:14px; margin-top:8px;">Profile</p>
+        </div>
+    </div>
+    <p style="font-size:16px; margin-top:24px; text-align:center;">Open <code>prototype/index.html</code> in any browser — no build step required</p>
+    <div class="slide-number">8</div>
+</div>
+
+<!-- Slide 9: COCOMO -->
+<div class="slide bg-dark">
+    <h2>Cost Estimation (Basic COCOMO)</h2>
+    <div class="two-col">
+        <div>
+            <h3>Model Parameters</h3>
+            <table>
+                <tr><td>Project Type</td><td><strong>Organic</strong></td></tr>
+                <tr><td>Estimated Size</td><td><strong>13 KLOC</strong></td></tr>
+                <tr><td>Coefficients</td><td>a=2.4, b=1.05, c=2.5, d=0.38</td></tr>
+            </table>
+            <br>
+            <h3>Results</h3>
+            <table>
+                <tr><td>Effort</td><td><strong>34.94 person-months</strong></td></tr>
+                <tr><td>Dev Time</td><td><strong>9.70 months</strong></td></tr>
+                <tr><td>Team Size</td><td><strong>~4 persons</strong></td></tr>
+            </table>
+        </div>
+        <div>
+            <h3>Cost Breakdown</h3>
+            <div class="card" style="margin-bottom:16px;">
+                <div class="stat-number" style="color:#4CAF50;">$151,231</div>
+                <p style="font-size:16px;">Total Estimated Project Cost</p>
+            </div>
+            <table>
+                <tr><td>Labor (34.94 PM × $3,500)</td><td>$122,290</td></tr>
+                <tr><td>Non-Labor (cloud, APIs)</td><td>$9,215</td></tr>
+                <tr><td>Contingency (15%)</td><td>$19,726</td></tr>
+            </table>
+        </div>
+    </div>
+    <div class="slide-number">9</div>
+</div>
+
+<!-- Slide 10: Team Contributions -->
+<div class="slide bg-gradient">
+    <h2>Individual Contributions</h2>
+    <div class="two-col">
+        <div class="card" style="padding:40px;">
+            <h3 style="margin-bottom:20px;">Ali Nasser Sabry<br><span style="font-size:16px; opacity:0.7;">24P0248</span></h3>
+            <ul style="font-size:16px;">
+                <li style="font-size:16px;">Requirements Document (FR + NFR)</li>
+                <li style="font-size:16px;">COCOMO Cost Estimation</li>
+                <li style="font-size:16px;">UML Use Case Diagram (draw.io)</li>
+                <li style="font-size:16px;">Final Report (assembly)</li>
+            </ul>
+        </div>
+        <div class="card" style="padding:40px;">
+            <h3 style="margin-bottom:20px;">Mohamed Shaaban<br><span style="font-size:16px; opacity:0.7;">25P0400</span></h3>
+            <ul style="font-size:16px;">
+                <li style="font-size:16px;">Project Proposal Document</li>
+                <li style="font-size:16px;">User Stories (with acceptance criteria)</li>
+                <li style="font-size:16px;">UML Class Diagram</li>
+                <li style="font-size:16px;">Prototype GUI (Lovable)</li>
+                <li style="font-size:16px;">PowerPoint Presentation</li>
+            </ul>
+        </div>
+    </div>
+    <div class="slide-number">10</div>
+</div>
+
+<!-- Slide 11: Thank You -->
+<div class="slide bg-accent">
+    <div style="text-align:center;">
+        <h1 style="font-size:64px;">Thank You</h1>
+        <p class="subtitle" style="font-size:28px; margin-top:20px;">Questions?</p>
+        <br><br>
+        <p style="font-size:20px; opacity:0.8;">NutriQuest — Eat Smart. Play Smart. Live Smart.</p>
+        <br>
+        <p class="small">Ali Nasser Sabry (24P0248) | Mohamed Shaaban (25P0400)</p>
+        <p class="small">CSE242 — Advanced Software Engineering — Spring 2026</p>
+    </div>
+    <div class="slide-number">11</div>
+</div>
+
+<!-- Navigation Controls -->
+<div class="controls">
+    <button onclick="prevSlide()">← Previous</button>
+    <button onclick="nextSlide()">Next →</button>
+</div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+
+function showSlide(n) {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (n + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+}
+
+function nextSlide() { showSlide(currentSlide + 1); }
+function prevSlide() { showSlide(currentSlide - 1); }
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft') { prevSlide(); }
+});
+</script>
+
+</body>
+</html>
